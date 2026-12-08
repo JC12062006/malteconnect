@@ -1,0 +1,32 @@
+.site-header,
+.site-footer {
+    padding: var(--espace-moyen) var(--espace-grand);
+}
+
+.site-header,
+.site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espace-moyen);
+}
+
+.site-header {
+    justify-content: space-between;
+    border-bottom: 2px solid var(--rouge);
+}
+
+.site-header p {
+    font-weight: var(--gras);
+}
+
+.site-header p,
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer {
+    margin-top: auto;
+    background-color: var(--gris-fonce);
+    color: var(--blanc);
+}
