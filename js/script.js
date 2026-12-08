@@ -1,4 +1,6 @@
 
+//""""""""""CARROUSEL"""""""""""""
+
 document.addEventListener("DOMContentLoaded", () => {
 
     let imageActuelle = 0;
@@ -6,69 +8,95 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const images = document.querySelectorAll(".carousel-images img");
 
-    if (images.length < 2) return;
+    if (images.length >= 2) {
 
-    // Initialisation
-    images.forEach((image, index) => {
-        image.classList.toggle("active", index === 0);
-    });
+        // Initialisation
+        images.forEach((image, index) => {
+            image.classList.toggle("active", index === 0);
+        });
 
-    function afficherImage(index, direction) {
+        function afficherImage(index, direction) {
 
-        if (animationEnCours) return;
+            if (animationEnCours) return;
 
-        animationEnCours = true;
+            animationEnCours = true;
 
-        const ancienneImage = images[imageActuelle];
-        const nouvelIndex = (index + images.length) % images.length;
-        const nouvelleImage = images[nouvelIndex];
+            const ancienneImage = images[imageActuelle];
+            const nouvelIndex = (index + images.length) % images.length;
+            const nouvelleImage = images[nouvelIndex];
 
-        // Préparer la nouvelle image hors du carrousel
-        nouvelleImage.classList.add("entering");
+            // Préparer la nouvelle image
+            nouvelleImage.classList.add("entering");
 
-        if (direction < 0) {
-            nouvelleImage.classList.add("entering-left");
+            if (direction < 0) {
+                nouvelleImage.classList.add("entering-left");
+            }
+
+            // Forcer le navigateur à appliquer la position
+            nouvelleImage.offsetWidth;
+
+            // Lancer les animations
+            requestAnimationFrame(() => {
+
+                ancienneImage.classList.add(
+                    direction > 0 ? "leaving-left" : "leaving-right"
+                );
+
+                nouvelleImage.classList.add("active");
+
+                // Attendre la fin de la transition
+                nouvelleImage.addEventListener("transitionend", function terminer() {
+
+                    nouvelleImage.removeEventListener("transitionend", terminer);
+
+                    ancienneImage.classList.remove(
+                        "active",
+                        "leaving-left",
+                        "leaving-right"
+                    );
+
+                    nouvelleImage.classList.remove(
+                        "entering",
+                        "entering-left"
+                    );
+
+                    imageActuelle = nouvelIndex;
+                    animationEnCours = false;
+
+                }, { once: true });
+
+            });
         }
 
-        // Forcer le navigateur à appliquer la position
-        nouvelleImage.offsetWidth;
+        // Défilement automatique
+        setInterval(() => {
+            afficherImage(imageActuelle + 1, 1);
+        }, 4000);
 
-        // Lancer les deux animations
-        requestAnimationFrame(() => {
-
-            ancienneImage.classList.add(
-                direction > 0 ? "leaving-left" : "leaving-right"
-            );
-
-            nouvelleImage.classList.add("active");
-
-            // Attendre la fin de la transition
-            nouvelleImage.addEventListener("transitionend", function terminer() {
-
-                nouvelleImage.removeEventListener("transitionend", terminer);
-
-                ancienneImage.classList.remove(
-                    "active",
-                    "leaving-left",
-                    "leaving-right"
-                );
-
-                nouvelleImage.classList.remove(
-                    "entering",
-                    "entering-left"
-                );
-
-                imageActuelle = nouvelIndex;
-                animationEnCours = false;
-
-            }, { once: true });
-
-        });
     }
 
-    // Défilement automatique
-    setInterval(() => {
-        afficherImage(imageActuelle + 1, 1);
-    }, 4000);
+});
+
+
+//""""""""""AFFICHER / CACHER LYCEE"""""""""""""
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const checkbox = document.getElementById("lyceen");
+    const champ = document.getElementById("champ-lycee");
+
+    if (checkbox && champ) {
+
+        checkbox.addEventListener("change", function () {
+
+            champ.style.display = this.checked ? "block" : "none";
+
+            // Rendre les champs obligatoires si la case est cochée
+            document.getElementById("lycee").required = this.checked;
+            document.getElementById("ville").required = this.checked;
+
+        });
+
+    }
 
 });
