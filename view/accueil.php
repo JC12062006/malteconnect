@@ -1,40 +1,31 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accueil</title>
-    <link rel="stylesheet" href="../css/accueil.css">
-</head>
+
+
 <body>
 
-     <!-- <?php include('header.php') ?> -->
+    <section class="carousel">
 
+        <div class="carousel-images">
+            <img src="../img/img1.jpg" class="active" alt="1">
+            <img src="../img/img2.jpg" alt="2">
+            <img src="../img/img3.jpg" alt="3">
+            <img src="../img/img4.jpg" alt="4">
+            <img src="../img/img5.png" alt="5">
+            <img src="../img/img6.jpg" alt="6">
+        </div>
 
-<section class="carousel">
+        <div class="carousel-overlay"></div>
 
-    <div class="carousel-images">
-        <img src="../img/img1.jpg" class="active" alt="1">
-        <img src="../img/img2.jpg" alt="2">
-        <img src="../img/img3.jpg" alt="3">
-        <img src="../img/img4.jpg" alt="4">
-        <img src="../img/img5.png" alt="5">
-        <img src="../img/img6.jpg" alt="6">
-    </div>
+        <div class="carousel-contenu">
+            <h1>Ensemble, faisons vivre la solidarité.</h1>
 
-    <div class="carousel-overlay"></div>
+            <p>
+                Bienvenue sur Malte Connect, votre plateforme dédiée
+                à l'organisation et à la coordination des bénévoles
+                de l'Ordre de Malte à Vincennes.
+            </p>
+        </div>
 
-    <div class="carousel-contenu">
-        <h1>Ensemble, faisons vivre la solidarité.</h1>
-
-        <p>
-            Bienvenue sur Malte Connect, votre plateforme dédiée
-            à l'organisation et à la coordination des bénévoles
-            de l'Ordre de Malte à Vincennes.
-        </p>
-    </div>
-
-</section>
+    </section>
 
 
     
