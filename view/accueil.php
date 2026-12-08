@@ -1,12 +1,14 @@
+    <?php include('commun/header.php') ?>
+
 <section class="carousel">
 
     <div class="carousel-images">
-        <img src="img/img1.jpg" class="active" alt="1">
-        <img src="img/img2.jpg" alt="2">
-        <img src="img/img3.jpg" alt="3">
-        <img src="img/img4.jpg" alt="4">
-        <img src="img/img5.png" alt="5">
-        <img src="img/img6.jpg" alt="6">
+        <img src="../img/img1.jpg" class="active" alt="1">
+        <img src="../img/img2.jpg" alt="2">
+        <img src="../img/img3.jpg" alt="3">
+        <img src="../img/img4.jpg" alt="4">
+        <img src="../img/img5.png" alt="5">
+        <img src="../img/img6.jpg" alt="6">
     </div>
 
     <div class="carousel-overlay"></div>
@@ -35,7 +37,7 @@
 
             <!-- Carte 1 -->
             <div class="carte">
-                <img src="img/petit-dejeuner.jpg" alt="Petit-déjeuner solidaire">
+                <img src="../img/petit-dejeuner.jpg" alt="Petit-déjeuner solidaire">
 
                 <div class="carte-contenu">
                     <h3>Petits-déjeuners solidaires</h3>
@@ -48,7 +50,7 @@
 
             <!-- Carte 2 -->
             <div class="carte">
-                <img src="img/maraude.jpg" alt="Maraude">
+                <img src="../img/maraude.jpg" alt="Maraude">
 
                 <div class="carte-contenu">
                     <h3>Maraudes</h3>
@@ -61,7 +63,7 @@
 
             <!-- Carte 3 -->
             <div class="carte">
-                <img src="img/collecte.jpg" alt="Collecte solidaire">
+                <img src="../img/collecte.jpg" alt="Collecte solidaire">
 
                 <div class="carte-contenu">
                     <h3>Collectes solidaires</h3>
