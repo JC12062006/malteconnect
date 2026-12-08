@@ -1,0 +1,243 @@
+:root {
+    /* Couleurs principales */
+    --rouge: #E2001A;
+    --noir: #000000;
+    --blanc: #FFFFFF;
+
+    /* Couleurs secondaires */
+    --rouge-fonce: #B80015;
+    --gris-fonce: #333333;
+    --gris: #666666;
+    --gris-clair: #F5F5F5;
+    --bordure: #DDDDDD;
+
+    /* Couleurs des statuts */
+    --confirmation: #E5F3E9;
+    --attente: #FFF0CC;
+
+    /* Typographie */
+    --police: Arial, Helvetica, sans-serif;
+    --taille-titre: 28px;
+    --taille-sous-titre: 22px;
+    --taille-texte: 16px;
+    --taille-bouton: 16px;
+
+    /* Graisse du texte */
+    --normal: 400;
+    --gras: 700;
+
+    /* Bordures arrondies */
+    --radius: 8px;
+    --radius-carte: 16px;
+    --radius-bouton: 30px;
+
+    /* Espacements */
+    --espace-petit: 8px;
+    --espace-moyen: 16px;
+    --espace-grand: 24px;
+
+    /* Effets visuels */
+    --ombre: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --transition: 0.2s ease;
+
+    /* Largeur maximale du contenu */
+    --largeur-max: 1200px;
+}
+
+/* ==========================
+   Style général
+   ========================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--police);
+    font-size: var(--taille-texte);
+    background-color: var(--blanc);
+    color: var(--noir);
+    line-height: 1.6;
+}
+
+main {
+    flex: 1;
+}
+
+h1 {
+    font-size: var(--taille-titre);
+    font-weight: var(--gras);
+}
+
+h2, h3 {
+    font-size: var(--taille-sous-titre);
+    font-weight: var(--gras);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ==========================
+   Conteneur principal
+   ========================== */
+
+.contenu {
+    width: 90%;
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+    padding: var(--espace-grand) 0;
+}
+
+/* ==========================
+   Boutons
+   ========================== */
+
+.bouton {
+    display: inline-block;
+    background-color: var(--rouge);
+    color: var(--blanc);
+    font-family: var(--police);
+    font-size: var(--taille-bouton);
+    font-weight: var(--gras);
+    padding: 12px 24px;
+    border: 1px solid var(--rouge);
+    border-radius: var(--radius-bouton);
+    cursor: pointer;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.bouton:hover {
+    background-color: var(--rouge-fonce);
+    color: var(--blanc);
+}
+
+.bouton-secondaire {
+    background-color: var(--blanc);
+    color: var(--rouge);
+    border: 1px solid var(--rouge);
+}
+
+.bouton-secondaire:hover {
+    background-color: var(--rouge);
+    color: var(--blanc);
+}
+
+/* ==========================
+   Cartes d'activités
+   ========================== */
+
+.carte {
+    background-color: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius-carte);
+    padding: var(--espace-grand);
+    margin-bottom: var(--espace-moyen);
+}
+
+.carte h2 {
+    margin-top: 12px;
+}
+
+.etiquette {
+    display: inline-block;
+    background-color: var(--gris-clair);
+    color: var(--gris-fonce);
+    padding: 6px 12px;
+    border-radius: var(--radius-bouton);
+    font-size: 13px;
+    font-weight: var(--gras);
+}
+
+/* ==========================
+   Statuts des inscriptions
+   ========================== */
+
+.statut {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: var(--radius-bouton);
+    font-size: 14px;
+    font-weight: var(--gras);
+    color: var(--gris-fonce);
+}
+
+.statut-confirme {
+    background-color: var(--confirmation);
+}
+
+.statut-attente {
+    background-color: var(--attente);
+}
+
+/* ==========================
+   Formulaires
+   ========================== */
+
+.formulaire {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: var(--espace-grand);
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius-carte);
+}
+
+.formulaire label {
+    display: block;
+    font-weight: var(--gras);
+    margin-bottom: 5px;
+}
+
+.formulaire input,
+.formulaire select,
+.formulaire textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: var(--espace-moyen);
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius);
+    font-family: var(--police);
+    font-size: var(--taille-texte);
+}
+
+.formulaire input:focus,
+.formulaire select:focus,
+.formulaire textarea:focus {
+    outline: 2px solid var(--rouge);
+    outline-offset: 1px;
+}
+
+/* ==========================
+   Responsive
+   ========================== */
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2, h3 {
+        font-size: 20px;
+    }
+
+    .carte,
+    .formulaire {
+        padding: var(--espace-moyen);
+    }
+
+    .contenu {
+        width: 92%;
+    }
+}
