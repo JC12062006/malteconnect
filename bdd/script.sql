@@ -109,3 +109,5 @@ VALUES
     ('Petit déjeuner solidaire'),
     ('Maraude'),
     ('Collecte');
+
+
