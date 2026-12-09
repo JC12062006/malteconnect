@@ -1,0 +1,148 @@
+
+<?php
+session_start();
+
+include(__DIR__ . 'bdd/bdd.php');
+
+$message = "";
+
+if (isset($_POST['valider'])) {
+
+    $id_etablissement = null;
+
+    if (isset($_POST['lyceen']) && !empty($_POST['lycee']) && !empty($_POST['ville'])) {
+
+        $infos = [
+            ':nom' => $_POST['lycee'],
+            ':ville' => $_POST['ville']
+        ];
+
+        // Le lycée existe déjà ?
+        $req = $bdd->prepare("
+            SELECT id FROM etablissement
+            WHERE nom = :nom AND ville = :ville
+        ");
+        $req->execute($infos);
+        $id_etablissement = $req->fetchColumn();
+
+        // Sinon on le crée
+        if (!$id_etablissement) {
+            $req = $bdd->prepare("
+                INSERT INTO etablissement (nom, ville)
+                VALUES (:nom, :ville)
+            ");
+            $req->execute($infos);
+            $id_etablissement = $bdd->lastInsertId();
+        }
+    }
+
+    // Email déjà utilisé ?
+    $req = $bdd->prepare("SELECT id FROM utilisateur WHERE email = :email");
+    $req->execute([':email' => $_POST['email']]);
+
+    if ($req->fetchColumn()) {
+
+        $message = "Cet email est déjà utilisé.";
+
+    } else {
+
+        $req = $bdd->prepare("
+            INSERT INTO utilisateur
+            (nom, prenom, email, mdp, tel, date_naissance, id_etablissement, id_role)
+            VALUES
+            (:nom, :prenom, :email, :mdp, :tel, :date_naissance, :id_etablissement, :id_role)
+        ");
+
+        $req->execute([
+            ':nom' => $_POST['nom'],
+            ':prenom' => $_POST['prenom'],
+            ':email' => $_POST['email'],
+            ':mdp' => password_hash($_POST['mdp'], PASSWORD_DEFAULT),
+            ':tel' => $_POST['tel'],
+            ':date_naissance' => $_POST['date_naissance'],
+            ':id_etablissement' => $id_etablissement,
+            ':id_role' => 1
+        ]);
+
+        $message = "Compte créé avec succès.";
+    }
+}
+?>
+
+
+<img src="img/img_inscription_connexion.jpg" alt="1">
+
+<main class="contenu">
+
+    <h1 class="titre-page">Créer un compte</h1>
+
+    <?php if (empty($_SESSION['user'])) { ?>
+
+        <form method="POST" action="" class="formulaire">
+
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" required>
+
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" name="prenom" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="mdp">Créer un mot de passe</label>
+            <input type="password" id="mdp" name="mdp" required>
+
+            <label for="tel">Téléphone</label>
+            <input type="tel" id="tel" name="tel" required>
+
+            <label for="date_naissance">Date de naissance</label>
+            <input type="date" id="date_naissance" name="date_naissance" required>
+
+            <div class="choix-inscription">
+
+                <label>
+                    <input type="checkbox" id="lyceen" name="lyceen">
+                    Êtes-vous lycéen ?
+                </label>
+
+                <label>
+                    <input type="checkbox" name="scout">
+                    Faites-vous partie des scouts ?
+                </label>
+
+            </div>
+
+            <div id="champ-lycee" style="display: none;">
+
+                <label for="lycee">Nom de l'établissement</label>
+                <input type="text" id="lycee" name="lycee">
+
+                <label for="ville">Ville</label>
+                <input type="text" id="ville" name="ville">
+
+            </div>
+
+            <button type="submit" name="valider" class="bouton">
+                S'inscrire
+            </button>
+
+        </form>
+
+    <?php } else { ?>
+
+        <p class="message-info">Vous êtes déjà connecté.</p>
+
+    <?php } ?>
+
+    <?php if (!empty($message)) { ?>
+        <p class="message-info">
+            <?= htmlspecialchars($message) ?>
+        </p>
+    <?php } ?>
+
+</main>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

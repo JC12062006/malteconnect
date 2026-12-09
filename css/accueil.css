@@ -1,7 +1,35 @@
-
 /* =========================================
    MALTE CONNECT - STYLE GENERAL
 ========================================= */
+
+:root {
+    /* Couleurs principales */
+    --rouge: #E2001A;
+    --noir: #000000;
+    --blanc: #FFFFFF;
+
+    /* Couleurs secondaires */
+    --rouge-fonce: #B80015;
+    --gris-fonce: #333333;
+    --gris: #666666;
+    --gris-clair: #F5F5F5;
+    --bordure: #DDDDDD;
+
+    /* Couleurs des statuts */
+    --confirmation: #E5F3E9;
+    --attente: #FFF0CC;
+
+    /* Typographie */
+    --police: Arial, Helvetica, sans-serif;
+    --taille-titre: 28px;
+    --taille-sous-titre: 22px;
+    --taille-texte: 16px;
+    --taille-bouton: 16px;
+
+    /* Graisse du texte */
+    --normal: 400;
+    --gras: 700;
+}
 
 * {
     margin: 0;
@@ -10,9 +38,10 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #FFFFFF;
-    color: #000000;
+    font-family: var(--police);
+    font-size: var(--taille-texte);
+    background-color: var(--blanc);
+    color: var(--noir);
     line-height: 1.6;
 }
 
@@ -22,23 +51,21 @@ body {
 
 h1 {
     text-align: center;
-    font-size: 32px;
-    font-weight: bold;
+    font-size: var(--taille-titre);
+    font-weight: var(--gras);
     margin: 45px 20px 12px;
-    color: #000000;
+    color: var(--noir);
 }
 
 body > h2 {
     text-align: center;
-    font-size: 17px;
-    font-weight: normal;
+    font-size: var(--taille-texte);
+    font-weight: var(--normal);
     max-width: 850px;
     margin: 0 auto 30px;
     padding: 0 20px;
-    color: #444444;
+    color: var(--gris-fonce);
 }
-
-
 
 /* =========================================
    CARROUSEL PLEINE LARGEUR
@@ -131,27 +158,24 @@ body > h2 {
     width: 90%;
     max-width: 1000px;
     text-align: center;
-    color: white;
+    color: var(--blanc);
     z-index: 4;
 }
 
 .carousel-contenu h1 {
-    font-size: 42px;
-    font-weight: bold;
+    font-size: var(--taille-titre);
+    font-weight: var(--gras);
     margin: 0 0 20px;
-    color: white;
+    color: var(--blanc);
 }
 
 .carousel-contenu p {
-    font-size: 19px;
+    font-size: var(--taille-texte);
     line-height: 1.7;
-    color: white;
+    color: var(--blanc);
     max-width: 850px;
     margin: auto;
 }
-
-
-
 
 /* =========================================
    SECTION ACTIVITES
@@ -159,15 +183,15 @@ body > h2 {
 
 .activites {
     padding: 55px 8%;
-    background-color: #FFFFFF;
+    background-color: var(--blanc);
     text-align: center;
 }
 
 .activites h2 {
-    font-size: 28px;
-    font-weight: bold;
+    font-size: var(--taille-titre);
+    font-weight: var(--gras);
     margin-bottom: 10px;
-    color: #000000;
+    color: var(--noir);
 }
 
 /* PETIT ACCENT ROUGE */
@@ -177,13 +201,13 @@ body > h2 {
     display: block;
     width: 55px;
     height: 3px;
-    background-color: #E2001A;
+    background-color: var(--rouge);
     margin: 12px auto 0;
 }
 
 .intro {
-    font-size: 16px;
-    color: #444444;
+    font-size: var(--taille-texte);
+    color: var(--gris-fonce);
     margin-bottom: 40px;
 }
 
@@ -206,9 +230,9 @@ body > h2 {
 ========================================= */
 
 .carte {
-    background-color: #FFFFFF;
+    background-color: var(--blanc);
     width: 300px;
-    border: 1px solid #DDDDDD;
+    border: 1px solid var(--bordure);
     border-radius: 6px;
     overflow: hidden;
     text-align: left;
@@ -237,16 +261,16 @@ body > h2 {
 }
 
 .carte-contenu h3 {
-    font-size: 20px;
-    font-weight: bold;
-    color: #000000;
+    font-size: var(--taille-sous-titre);
+    font-weight: var(--gras);
+    color: var(--noir);
     margin-bottom: 12px;
 }
 
 .carte-contenu p {
-    font-size: 15px;
+    font-size: var(--taille-texte);
     line-height: 1.6;
-    color: #444444;
+    color: var(--gris-fonce);
 }
 
 /* =========================================
@@ -276,12 +300,8 @@ body > h2 {
 @media screen and (max-width: 600px) {
 
     h1 {
-        font-size: 25px;
+        font-size: var(--taille-sous-titre);
         margin-top: 30px;
-    }
-
-    body > h2 {
-        font-size: 15px;
     }
 
     .carousel {
@@ -293,7 +313,7 @@ body > h2 {
     .fleche {
         width: 35px;
         height: 35px;
-        font-size: 14px;
+        font-size: var(--taille-bouton);
     }
 
     .precedente {
@@ -309,7 +329,7 @@ body > h2 {
     }
 
     .activites h2 {
-        font-size: 24px;
+        font-size: var(--taille-sous-titre);
     }
 
     .carte {
