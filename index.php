@@ -1,5 +1,5 @@
 <?php
-
+ob_start();
 session_start();
 // Ces lignes permettent d'afficher les erreurs PHP
 // ini_set('display_errors', 1);
@@ -70,5 +70,6 @@ switch($page) {
 }
 
 require_once("view/commun/footer.php");
+ob_end_flush();
 
 ?>
