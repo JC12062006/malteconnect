@@ -2,7 +2,7 @@
 <?php
 session_start();
 
-include(__DIR__ . '/../../bdd/bdd.php');
+include(__DIR__ . 'bdd/bdd.php');
 
 $message = "";
 
@@ -69,9 +69,8 @@ if (isset($_POST['valider'])) {
 }
 ?>
 
-<?php include(__DIR__ . '/../commun/header.php'); ?>
 
-<img src="../../img/img_inscription_connexion.jpg" alt="1">
+<img src="img/img_inscription_connexion.jpg" alt="1">
 
 <main class="contenu">
 
@@ -143,7 +142,7 @@ if (isset($_POST['valider'])) {
 
 </main>
 
-<script src="../../js/script.js"></script>
+<script src="js/script.js"></script>
 
 </body>
 </html>
