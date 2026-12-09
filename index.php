@@ -122,7 +122,37 @@ switch($page) {
     // ==========================
     // Page par défaut
     // ==========================
+    // ==========================
+    // Pages du footer
+    // ==========================
 
+    case 'petitdejeuner':
+        require_once("view/commun/petitdejeuner.php");
+        break;
+
+    case 'maraudes':
+        require_once("view/commun/maraudes.php");
+        break;
+
+    case 'collectes':
+        require_once("view/commun/collectes.php");
+        break;
+
+    case 'contact':
+        require_once("view/commun/contact.php");
+        break;
+
+    case 'aide':
+        require_once("view/commun/aide.php");
+        break;
+
+    case 'mentionslegales':
+        require_once("view/commun/mentionslegales.php");
+        break;
+
+    case 'confidentialite':
+        require_once("view/commun/confidentialite.php");
+        break;
     default:
         require_once("view/accueil.php");
         break;

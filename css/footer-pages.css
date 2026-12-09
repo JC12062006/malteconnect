@@ -1,0 +1,84 @@
+/* Mise en forme des pages du footer */
+
+.page-footer {
+    max-width: var(--largeur-max);
+    width: 90%;
+    margin: 40px auto;
+    padding: var(--espace-grand);
+    background-color: var(--blanc);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+/* Titre principal */
+
+.page-footer h1 {
+    color: var(--rouge);
+    text-align: center;
+    margin-bottom: var(--espace-grand);
+}
+
+/* Sous-titres */
+
+.page-footer h2 {
+    color: var(--gris-fonce);
+    margin-top: var(--espace-grand);
+    margin-bottom: var(--espace-moyen);
+}
+
+/* Paragraphes */
+
+.page-footer p {
+    font-size: var(--taille-texte);
+    line-height: 1.8;
+    margin-bottom: var(--espace-moyen);
+}
+
+/* Listes */
+
+.page-footer ul {
+    padding-left: 25px;
+    line-height: 1.8;
+}
+
+/* Boutons */
+
+.page-footer .bouton-footer {
+    display: inline-block;
+    background-color: var(--rouge);
+    color: var(--blanc);
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: var(--gras);
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.page-footer .bouton-footer:hover {
+    opacity: 0.85;
+}
+
+.page-footer .bouton-footer:focus-visible {
+    outline: 2px solid var(--gris-fonce);
+    outline-offset: 4px;
+}
+
+/* Adaptation aux téléphones */
+
+@media (max-width: 768px) {
+    .page-footer {
+        width: 95%;
+        margin: 20px auto;
+        padding: var(--espace-moyen);
+    }
+
+    .page-footer h1 {
+        font-size: 26px;
+    }
+
+    .page-footer .bouton-footer {
+        display: block;
+        text-align: center;
+    }
+}
