@@ -30,3 +30,15 @@
     background-color: var(--gris-fonce);
     color: var(--blanc);
 }
+
+.site-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.site-brand img {
+    display: block;
+    height: 48px;
+    width: auto;
+}

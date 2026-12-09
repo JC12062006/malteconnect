@@ -17,7 +17,10 @@
 
     <header class="site-header">
 
-        <p>Malte Connect</p>
+         <p class="site-brand">
+    <img src="img/logo-ordre-de-malte-img.png" alt="">
+    Malte Connect
+</p>
 
         <nav aria-label="Navigation principale">
 
