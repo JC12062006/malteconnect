@@ -42,3 +42,52 @@
     height: 48px;
     width: auto;
 }
+/* Mise en forme du footer */
+
+.footer-contenu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espace-grand);
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+    padding: var(--espace-grand) 0;
+}
+
+.footer-section h3 {
+    color: var(--blanc);
+    font-size: var(--taille-sous-titre);
+    font-weight: var(--gras);
+    margin-top: 0;
+    margin-bottom: var(--espace-moyen);
+}
+
+.footer-section p {
+    font-size: var(--taille-texte);
+    margin-bottom: var(--espace-petit);
+}
+
+.footer-section a {
+    color: var(--blanc);
+    text-decoration: underline;
+}
+
+.footer-section a:focus-visible {
+    outline: 2px solid var(--blanc);
+    outline-offset: 4px;
+}
+
+.footer-bas {
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+    border-top: 1px solid var(--bordure);
+    padding-top: var(--espace-moyen);
+    text-align: center;
+}
+
+/* Adaptation aux téléphones */
+
+@media (max-width: 768px) {
+    .footer-contenu {
+        grid-template-columns: 1fr;
+    }
+}
