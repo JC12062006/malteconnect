@@ -42,7 +42,12 @@
     height: 48px;
     width: auto;
 }
-<<<<<<< HEAD
+
+.formulaire-deconnexion {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+}
 /* Mise en forme du footer */
 
 .footer-contenu {
@@ -91,11 +96,4 @@
     .footer-contenu {
         grid-template-columns: 1fr;
     }
-=======
-
-.formulaire-deconnexion {
-    display: inline-flex;
-    margin: 0;
-    padding: 0;
->>>>>>> a161e2f6eb0fd8ea5a90d9b54664d396a86698ff
 }
