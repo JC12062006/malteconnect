@@ -89,6 +89,15 @@ switch($page) {
         require_once("view/responsable/activites.php");
         break;
 
+    case 'bilan_activite':
+        require_once("view/responsable/bilan_activite.php");
+        break;
+
+    case 'historique_activites':
+        require_once("view/responsable/historique_activites.php");
+        break;
+        
+
     // ==========================
     // Page par défaut
     // ==========================
