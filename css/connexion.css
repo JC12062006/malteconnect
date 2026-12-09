@@ -1,0 +1,160 @@
+
+/* ==========================
+   PAGE CONNEXION
+========================== */
+
+.connexion-container {
+    display: flex;
+    width: 100%;
+    max-width: 1050px;
+    min-height: 520px;
+    margin: 30px auto;
+    background-color: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius-carte);
+    overflow: hidden;
+    box-shadow: var(--ombre);
+}
+
+/* ==========================
+   IMAGE À GAUCHE
+========================== */
+
+.connexion-image {
+    width: 50%;
+    min-height: 520px;
+    overflow: hidden;
+}
+
+.connexion-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==========================
+   FORMULAIRE À DROITE
+========================== */
+
+.connexion-formulaire {
+    width: 50%;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Titre */
+
+.connexion-formulaire .titre-page {
+    text-align: center;
+    font-size: var(--taille-titre);
+    color: var(--noir);
+    margin: 0 0 15px;
+}
+
+.connexion-formulaire .titre-page::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--rouge);
+    margin: 12px auto;
+    border-radius: var(--radius-bouton);
+}
+
+/* Texte d'introduction */
+
+.texte-intro {
+    text-align: center;
+    color: var(--gris);
+    margin-bottom: 25px;
+}
+
+/* Formulaire */
+
+.connexion-formulaire .formulaire {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+}
+
+.connexion-formulaire .formulaire label {
+    display: block;
+    color: var(--gris-fonce);
+    font-weight: var(--gras);
+    margin-bottom: 5px;
+}
+
+.connexion-formulaire .formulaire input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius-bouton);
+    font-family: var(--police);
+    font-size: var(--taille-texte);
+}
+
+.connexion-formulaire .formulaire input:focus {
+    outline: 2px solid var(--rouge);
+    outline-offset: 1px;
+}
+
+/* Bouton */
+
+.connexion-formulaire .bouton {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Messages */
+
+.message-connexion {
+    text-align: center;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: var(--radius);
+    font-weight: var(--gras);
+}
+
+.message-connexion.erreur {
+    background-color: #FCE8EA;
+    color: var(--rouge-fonce);
+}
+
+.message-connexion.succes {
+    background-color: var(--confirmation);
+    color: var(--gris-fonce);
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width: 768px) {
+
+    .connexion-container {
+        flex-direction: column;
+        margin: 15px auto;
+    }
+
+    .connexion-image {
+        width: 100%;
+        height: 220px;
+        min-height: 220px;
+    }
+
+    .connexion-formulaire {
+        width: 100%;
+        padding: 25px 20px;
+    }
+
+    .connexion-formulaire .titre-page {
+        font-size: 24px;
+    }
+}

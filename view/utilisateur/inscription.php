@@ -1,12 +1,8 @@
-
 <?php
-session_start();
-
-include(__DIR__ . '/../../bdd/bdd.php');
 
 $message = "";
 
-if (isset($_POST['valider'])) {
+if (isset($_POST['valider']) && empty($_SESSION['user'])) {
 
     $id_etablissement = null;
 
@@ -75,7 +71,7 @@ if (isset($_POST['valider'])) {
 
         <!-- IMAGE À GAUCHE -->
         <div class="inscription-image">
-        <img src="img/img_inscription_connexion.jpg" alt="1">
+        <img src="img/img_inscription_connexion.jpg"
         alt="Illustration de bienvenue">
         </div>
 
@@ -133,7 +129,6 @@ if (isset($_POST['valider'])) {
                     <button type="submit" name="valider" class="bouton">
                         S'inscrire
                     </button>
-
                 </form>
 
             <?php } else { ?>
@@ -156,6 +151,3 @@ if (isset($_POST['valider'])) {
 
 
 <script src="js/script.js"></script>
-
-</body>
-</html>

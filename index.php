@@ -1,5 +1,6 @@
 <?php
-
+ob_start();
+session_start();
 // Ces lignes permettent d'afficher les erreurs PHP
 // ini_set('display_errors', 1);
 // ini_set('display_startup_errors', 1);
@@ -7,6 +8,8 @@
 
 // Chemin vers la racine du projet
 define('ROOT', __DIR__ . '/');
+
+require_once ROOT . 'bdd/bdd.php';
 
 require_once("view/commun/header.php");
 
@@ -67,5 +70,6 @@ switch($page) {
 }
 
 require_once("view/commun/footer.php");
+ob_end_flush();
 
 ?>

@@ -97,3 +97,4 @@ CREATE TABLE bilan (
 
     FOREIGN KEY (id_activite) REFERENCES activite(id)
 );
+
