@@ -1,8 +1,6 @@
 
 <?php
 
-include(__DIR__ . '/../../bdd/bdd.php');
-
 $message = "";
 
 if (isset($_POST['valider']) && empty($_SESSION['user'])) {

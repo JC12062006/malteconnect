@@ -9,6 +9,8 @@ session_start();
 // Chemin vers la racine du projet
 define('ROOT', __DIR__ . '/');
 
+require_once ROOT . 'bdd/bdd.php';
+
 require_once("view/commun/header.php");
 
 // Récupération de la page demandée
