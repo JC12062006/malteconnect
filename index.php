@@ -1,6 +1,8 @@
 <?php
+
 ob_start();
 session_start();
+
 // Ces lignes permettent d'afficher les erreurs PHP
 // ini_set('display_errors', 1);
 // ini_set('display_startup_errors', 1);
@@ -11,12 +13,41 @@ define('ROOT', __DIR__ . '/');
 
 require_once ROOT . 'bdd/bdd.php';
 
-require_once("view/commun/header.php");
-
 // Récupération de la page demandée
 $page = isset($_GET['page']) && is_string($_GET['page'])
     ? strtolower($_GET['page'])
     : 'accueil';
+
+// Jeton de sécurité pour la déconnexion
+if (empty($_SESSION['csrf_deconnexion'])) {
+    $_SESSION['csrf_deconnexion'] = bin2hex(random_bytes(32));
+}
+
+// ==========================
+// Déconnexion
+// ==========================
+
+if ($page == 'deconnexion') {
+
+    if (
+        $_SERVER['REQUEST_METHOD'] !== 'POST' ||
+        !isset($_POST['csrf']) ||
+        !is_string($_POST['csrf']) ||
+        !hash_equals($_SESSION['csrf_deconnexion'], $_POST['csrf'])
+    ) {
+        http_response_code(403);
+        exit("Requête invalide.");
+    }
+
+    $_SESSION = [];
+    session_destroy();
+
+    header("Location: index.php?page=accueil");
+    exit;
+}
+
+// Chargement du header
+require_once("view/commun/header.php");
 
 switch($page) {
 
@@ -40,16 +71,14 @@ switch($page) {
         require_once("view/utilisateur/inscription.php");
         break;
 
-    case 'profil':
-        require_once("view/utilisateur/profil.php");
-        break;
+
 
     // ==========================
     // Bénévole
     // ==========================
 
-    case 'activitesbenevole':
-        require_once("view/benevole/activites.php");
+    case 'listeactivite':
+        require_once("view/benevole/liste_activite.php");
         break;
 
     // ==========================
@@ -67,9 +96,14 @@ switch($page) {
     default:
         require_once("view/accueil.php");
         break;
+
+
+
+
 }
 
-require_once("view/commun/footer.php");
-ob_end_flush();
 
+require_once("view/commun/footer.php");
+
+ob_end_flush();
 ?>

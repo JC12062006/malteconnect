@@ -341,3 +341,137 @@ body > h2 {
         height: 210px;
     }
 }
+
+/* ==========================
+   ACCUEIL UTILISATEUR CONNECTÉ
+   ========================== */
+
+.accueil-connecte {
+    width: 100%;
+    margin: 30px auto;
+}
+
+/* ==========================
+   Bannière de bienvenue
+   ========================== */
+
+.bienvenue {
+    background-color: var(--rouge);
+    color: var(--blanc);
+    padding: 40px;
+    border-radius: var(--radius-carte);
+    margin-bottom: 35px;
+}
+
+.bienvenue span {
+    font-size: 13px;
+    font-weight: var(--gras);
+    letter-spacing: 2px;
+}
+
+.bienvenue h1 {
+    color: var(--blanc);
+    font-size: var(--taille-titre);
+    margin: 15px 0;
+}
+
+.bienvenue p {
+    color: var(--blanc);
+    font-size: var(--taille-texte);
+    margin: 0;
+}
+
+.accueil-connecte h2 {
+    margin-bottom: 25px;
+    color: var(--noir);
+}
+
+/* ==========================
+   Grille des fonctionnalités
+   ========================== */
+
+.fonctionnalites {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+/* ==========================
+   Cartes des fonctionnalités
+   ========================== */
+
+.carte-fonctionnalite {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius-carte);
+    padding: 25px;
+    min-height: 180px;
+    color: var(--noir);
+    text-decoration: none;
+    box-shadow: var(--ombre);
+    transition: var(--transition);
+}
+
+.carte-fonctionnalite h3 {
+    color: var(--noir);
+    font-size: var(--taille-sous-titre);
+    margin: 0 0 15px;
+}
+
+.carte-fonctionnalite p {
+    color: var(--gris);
+    font-size: var(--taille-texte);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.carte-fonctionnalite span {
+    color: var(--rouge);
+    font-weight: var(--gras);
+    margin-top: auto;
+}
+
+/* Effet au survol */
+
+.carte-fonctionnalite:hover {
+    transform: translateY(-5px);
+    border-color: var(--rouge);
+}
+
+.carte-fonctionnalite:focus-visible {
+    outline: 2px solid var(--rouge);
+    outline-offset: 3px;
+}
+
+/* ==========================
+   Responsive
+   ========================== */
+
+@media (max-width: 768px) {
+
+    .bienvenue {
+        padding: 25px;
+    }
+
+    .fonctionnalites {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .carte-fonctionnalite {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .fonctionnalites {
+        grid-template-columns: 1fr;
+    }
+
+    .bienvenue h1 {
+        font-size: 24px;
+    }
+}
