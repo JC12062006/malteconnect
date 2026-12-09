@@ -98,4 +98,18 @@ CREATE TABLE bilan (
     FOREIGN KEY (id_activite) REFERENCES activite(id)
 );
 
+<<<<<<< HEAD
 INSERT INTO role (id, libelle) VALUES (1, 'benevole');
+=======
+INSERT INTO role (id, libelle)
+VALUES
+    (1, 'Benevole'),
+    (2, 'Responsable'),
+    (3, 'Administrateur');
+
+INSERT INTO type_activite (libelle)
+VALUES
+    ('Petit déjeuner solidaire'),
+    ('Maraude'),
+    ('Collecte');
+>>>>>>> 7f69cf5be72c36ee5b4fbcf411474b9747fe9e13
