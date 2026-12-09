@@ -68,7 +68,7 @@ $types = $bdd->query("SELECT id, libelle FROM type_activite ORDER BY libelle")->
 $activites = $bdd->query("
     SELECT a.titre, a.descriptions, a.date_activite, a.heure_debut, a.heure_fin, a.nb_place,
            t.libelle AS type, l.ville, l.adresse, l.code_postal,
-           (SELECT COUNT(*) FROM inscription i WHERE i.id_activite = a.id) AS nb_inscrits
+           (SELECT COUNT(*) FROM inscription i WHERE i.id_activite = a.id AND i.statut = 'confirmee') AS nb_inscrits
     FROM activite a
     JOIN type_activite t ON t.id = a.id_type_activite
     JOIN lieu l ON l.id = a.id_lieu
