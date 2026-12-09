@@ -42,3 +42,9 @@
     height: 48px;
     width: auto;
 }
+
+.formulaire-deconnexion {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+}

@@ -25,16 +25,42 @@
     Malte Connect
 </p>
 
-        <nav aria-label="Navigation principale">
+    <nav aria-label="Navigation principale">
 
-            <a href="index.php?page=accueil">Accueil</a>
+        <a href="index.php?page=accueil">Accueil</a>
 
-            <a href="index.php?page=connexion">Connexion</a>
+        <?php if (empty($_SESSION['user'])) { ?>
 
-            <a class="bouton" href="index.php?page=inscription">
+            <a href="index.php?page=connexion">
+                Connexion
+            </a>
+
+            <a href="index.php?page=inscription" class="bouton">
                 Inscription
             </a>
 
-        </nav>
+        <?php } else { ?>
+
+            <a href="index.php?page=profil">
+                Mon profil
+            </a>
+
+            <form method="POST"
+                action="index.php?page=deconnexion"
+                class="formulaire-deconnexion">
+
+                <input type="hidden"
+                    name="csrf"
+                    value="<?= htmlspecialchars($_SESSION['csrf_deconnexion']) ?>">
+
+                <button type="submit" class="bouton">
+                    Déconnexion
+                </button>
+
+            </form>
+
+        <?php } ?>
+
+    </nav>
 
     </header>
