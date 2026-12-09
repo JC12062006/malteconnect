@@ -133,7 +133,6 @@ if (isset($_POST['valider'])) {
                     <button type="submit" name="valider" class="bouton">
                         S'inscrire
                     </button>
-
                 </form>
 
             <?php } else { ?>

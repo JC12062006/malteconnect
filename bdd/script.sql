@@ -97,3 +97,5 @@ CREATE TABLE bilan (
 
     FOREIGN KEY (id_activite) REFERENCES activite(id)
 );
+
+INSERT INTO role (id, libelle) VALUES (1, 'benevole');
