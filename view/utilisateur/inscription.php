@@ -2,7 +2,7 @@
 <?php
 session_start();
 
-include(__DIR__ . 'bdd/bdd.php');
+include(__DIR__ . '/../../bdd/bdd.php');
 
 $message = "";
 
@@ -69,78 +69,91 @@ if (isset($_POST['valider'])) {
 }
 ?>
 
-
-<img src="img/img_inscription_connexion.jpg" alt="1">
-
 <main class="contenu">
 
-    <h1 class="titre-page">Créer un compte</h1>
+    <div class="inscription-container">
 
-    <?php if (empty($_SESSION['user'])) { ?>
+        <!-- IMAGE À GAUCHE -->
+        <div class="inscription-image">
+        <img src="img/img_inscription_connexion.jpg" alt="1">
+        alt="Illustration de bienvenue">
+        </div>
 
-        <form method="POST" action="" class="formulaire">
+        <!-- FORMULAIRE À DROITE -->
+        <div class="inscription-formulaire">
 
-            <label for="nom">Nom</label>
-            <input type="text" id="nom" name="nom" required>
+            <h1 class="titre-page">Créer un compte</h1>
 
-            <label for="prenom">Prénom</label>
-            <input type="text" id="prenom" name="prenom" required>
+            <?php if (empty($_SESSION['user'])) { ?>
 
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required>
+                <form method="POST" action="" class="formulaire">
 
-            <label for="mdp">Créer un mot de passe</label>
-            <input type="password" id="mdp" name="mdp" required>
+                    <label for="nom">Nom</label>
+                    <input type="text" id="nom" name="nom" required>
 
-            <label for="tel">Téléphone</label>
-            <input type="tel" id="tel" name="tel" required>
+                    <label for="prenom">Prénom</label>
+                    <input type="text" id="prenom" name="prenom" required>
 
-            <label for="date_naissance">Date de naissance</label>
-            <input type="date" id="date_naissance" name="date_naissance" required>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
 
-            <div class="choix-inscription">
+                    <label for="mdp">Créer un mot de passe</label>
+                    <input type="password" id="mdp" name="mdp" required>
 
-                <label>
-                    <input type="checkbox" id="lyceen" name="lyceen">
-                    Êtes-vous lycéen ?
-                </label>
+                    <label for="tel">Téléphone</label>
+                    <input type="tel" id="tel" name="tel" required>
 
-                <label>
-                    <input type="checkbox" name="scout">
-                    Faites-vous partie des scouts ?
-                </label>
+                    <label for="date_naissance">Date de naissance</label>
+                    <input type="date" id="date_naissance" name="date_naissance" required>
 
-            </div>
+                    <div class="choix-inscription">
 
-            <div id="champ-lycee" style="display: none;">
+                        <label>
+                            <input type="checkbox" id="lyceen" name="lyceen">
+                            Êtes-vous lycéen
+                        </label>
 
-                <label for="lycee">Nom de l'établissement</label>
-                <input type="text" id="lycee" name="lycee">
+                        <label>
+                            <input type="checkbox" name="scout">
+                            Faites-vous partie des scouts
+                        </label>
 
-                <label for="ville">Ville</label>
-                <input type="text" id="ville" name="ville">
+                    </div>
 
-            </div>
+                    <div id="champ-lycee" style="display: none;">
 
-            <button type="submit" name="valider" class="bouton">
-                S'inscrire
-            </button>
+                        <label for="lycee">Nom de l'établissement</label>
+                        <input type="text" id="lycee" name="lycee">
 
-        </form>
+                        <label for="ville">Ville</label>
+                        <input type="text" id="ville" name="ville">
 
-    <?php } else { ?>
+                    </div>
 
-        <p class="message-info">Vous êtes déjà connecté.</p>
+                    <button type="submit" name="valider" class="bouton">
+                        S'inscrire
+                    </button>
 
-    <?php } ?>
+                </form>
 
-    <?php if (!empty($message)) { ?>
-        <p class="message-info">
-            <?= htmlspecialchars($message) ?>
-        </p>
-    <?php } ?>
+            <?php } else { ?>
+
+                <p class="message-info">Vous êtes déjà connecté.</p>
+
+            <?php } ?>
+
+            <?php if (!empty($message)) { ?>
+                <p class="message-info">
+                    <?= htmlspecialchars($message) ?>
+                </p>
+            <?php } ?>
+
+        </div>
+
+    </div>
 
 </main>
+
 
 <script src="js/script.js"></script>
 
