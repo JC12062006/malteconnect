@@ -456,33 +456,6 @@
 
                     </a>
 
-                    <a href="index.php?page=listebenevoles"
-                       class="carte-fonctionnalite">
-
-                        <h3>Les bénévoles</h3>
-
-                        <p>
-                            Consultez les bénévoles et
-                            leurs disponibilités.
-                        </p>
-
-                        <span>Accéder &rarr;</span>
-
-                    </a>
-
-                    <a href="index.php?page=gestionbilans"
-                       class="carte-fonctionnalite">
-
-                        <h3>Gestion des bilans</h3>
-
-                        <p>
-                            Renseignez et consultez les bilans
-                            des activités réalisées.
-                        </p>
-
-                        <span>Accéder &rarr;</span>
-
-                    </a>
 
                     <a href="index.php?page=statistiques"
                        class="carte-fonctionnalite">
@@ -498,20 +471,7 @@
 
                     </a>
 
-                    <a href="index.php?page=profil"
-                       class="carte-fonctionnalite">
-
-                        <h3>Mon profil</h3>
-
-                        <p>
-                            Gérez vos informations personnelles.
-                        </p>
-
-                        <span>Accéder &rarr;</span>
-
-                    </a>
-
-                </div>
+ 
 
             <!-- ==========================
                  ESPACE ADMINISTRATEUR
