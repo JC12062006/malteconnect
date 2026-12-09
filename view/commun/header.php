@@ -20,7 +20,7 @@
     <header class="site-header">
 
          <p class="site-brand">
-    <img src="img/logo-ordre-de-malte-img.png" alt="">
+    <a href="index.php?page=accueil"><img src="img/logo-ordre-de-malte-img.png" alt=""></a>
     Malte Connect
 </p>
 
