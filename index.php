@@ -40,9 +40,7 @@ switch($page) {
         require_once("view/utilisateur/inscription.php");
         break;
 
-    case 'profil':
-        require_once("view/utilisateur/profil.php");
-        break;
+
 
     // ==========================
     // Bénévole
@@ -67,9 +65,13 @@ switch($page) {
     default:
         require_once("view/accueil.php");
         break;
+
+
+
+
 }
+
 
 require_once("view/commun/footer.php");
 ob_end_flush();
-
 ?>
