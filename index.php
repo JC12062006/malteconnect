@@ -46,6 +46,11 @@ if ($page == 'deconnexion') {
     exit;
 }
 
+// Jeton de sécurité des formulaires
+if (empty($_SESSION['csrf_formulaire'])) {
+    $_SESSION['csrf_formulaire'] = bin2hex(random_bytes(32));
+}
+
 // Chargement du header
 require_once("view/commun/header.php");
 
@@ -77,8 +82,24 @@ switch($page) {
     // Bénévole
     // ==========================
 
+// ==========================
+// Bénévole
+// ==========================
+
     case 'listeactivite':
         require_once("view/benevole/liste_activite.php");
+        break;
+
+    case 'mesinscriptions':
+        require_once("view/benevole/mes_inscriptions.php");
+        break;
+
+    case 'mesdisponibilites':
+        require_once("view/benevole/disponibilite.php");
+        break;
+
+    case 'profil':
+        require_once("view/utilisateur/profil.php");
         break;
 
     // ==========================
@@ -88,6 +109,15 @@ switch($page) {
     case 'activitesresponsable':
         require_once("view/responsable/activites.php");
         break;
+
+    case 'bilan_activite':
+        require_once("view/responsable/bilan_activite.php");
+        break;
+
+    case 'historique_activites':
+        require_once("view/responsable/historique_activites.php");
+        break;
+        
 
     // ==========================
     // Page par défaut

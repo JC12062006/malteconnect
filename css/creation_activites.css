@@ -1,0 +1,110 @@
+/* ==========================
+   Page activités (responsable)
+   ========================== */
+
+.titre-page {
+    text-align: center;
+    margin-bottom: var(--espace-grand);
+}
+
+/* Formulaire de création */
+.formulaire textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.formulaire .bouton {
+    display: block;
+    width: 100%;
+    margin-top: var(--espace-moyen);
+}
+
+/* Message de confirmation ou d'erreur */
+.message-info {
+    max-width: 600px;
+    margin: var(--espace-moyen) auto;
+    padding: var(--espace-moyen);
+    background-color: var(--gris-clair);
+    border-left: 4px solid var(--rouge);
+    border-radius: var(--radius);
+}
+
+/* Titre de la liste */
+.contenu > h2 {
+    margin-top: 48px;
+    padding-bottom: var(--espace-petit);
+    border-bottom: 2px solid var(--rouge);
+}
+
+/* Cartes d'activités */
+.activite {
+    background-color: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius-carte);
+    padding: var(--espace-grand);
+    margin-bottom: var(--espace-moyen);
+    box-shadow: var(--ombre);
+    transition: var(--transition);
+}
+
+.activite:hover {
+    transform: translateY(-2px);
+}
+
+.activite h3 {
+    margin: 0 0 var(--espace-petit);
+}
+
+/* Le type d'activité (premier paragraphe en gras) */
+.activite p:first-of-type strong {
+    display: inline-block;
+    background-color: var(--gris-clair);
+    color: var(--gris-fonce);
+    padding: 6px 12px;
+    border-radius: var(--radius-bouton);
+    font-size: 13px;
+}
+
+.activite p {
+    margin: var(--espace-petit) 0;
+    color: var(--gris-fonce);
+}
+
+/* Le nombre d'inscrits (dernier paragraphe) */
+.activite p:last-of-type {
+    display: inline-block;
+    background-color: var(--confirmation);
+    padding: 8px 16px;
+    border-radius: var(--radius-bouton);
+    font-size: 14px;
+    font-weight: var(--gras);
+}
+
+/* ==========================
+   Formulaire en 2 colonnes
+   ========================== */
+
+.formulaire-2col {
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--espace-grand);
+}
+
+.formulaire-2col .bouton {
+    grid-column: 1 / -1;
+}
+
+/* Deux champs côte à côte dans une colonne */
+.formulaire-2col .ligne {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espace-moyen);
+}
+
+/* Une seule colonne sur téléphone */
+@media (max-width: 768px) {
+    .formulaire-2col {
+        grid-template-columns: 1fr;
+    }
+}

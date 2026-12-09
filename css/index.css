@@ -219,6 +219,37 @@ img {
 }
 
 /* ==========================
+   3 Boutons
+   ========================== */
+
+
+/* Les 3 boutons de la page activités */
+.menu-activites {
+    display: flex;
+    gap: var(--espace-moyen);
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: var(--espace-grand);
+}
+
+/* Bloc bilan dans l'historique */
+.bilan {
+    margin-top: var(--espace-moyen);
+    padding: var(--espace-moyen);
+    background-color: var(--gris-clair);
+    border-radius: var(--radius);
+}
+
+.bilan h4 {
+    margin: 0 0 var(--espace-petit);
+}
+
+.bilan p {
+    margin: 4px 0;
+}
+
+
+/* ==========================
    Responsive
    ========================== */
 
