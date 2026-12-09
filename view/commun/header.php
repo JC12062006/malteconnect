@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="css/inscription.css">
     <link rel="stylesheet" href="css/connexion.css">
     <link rel="stylesheet" href="css/creation_activites.css">
+    <link rel="stylesheet" href="css/footer-pages.css">
 
 
 
