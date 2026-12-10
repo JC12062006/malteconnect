@@ -1,0 +1,377 @@
+
+/* =========================================
+   GESTION DES INSCRIPTIONS - MALTE CONNECT
+========================================= */
+
+.gestion-inscriptions {
+    width: 90%;
+    max-width: 1300px;
+    margin: 45px auto;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000000;
+}
+
+/* ENTETE */
+
+.gestion-entete {
+    border-left: 5px solid #E2001A;
+    padding-left: 18px;
+    margin-bottom: 30px;
+}
+
+.gestion-entete h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.gestion-entete p {
+    color: #666666;
+    font-size: 16px;
+}
+
+/* MESSAGE */
+
+.message-inscriptions {
+    background: #E5F3E9;
+    border-left: 4px solid #278443;
+    padding: 15px;
+    margin-bottom: 25px;
+    border-radius: 5px;
+}
+
+/* =========================================
+   COMPTEURS
+========================================= */
+
+.inscriptions-compteurs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.compteur {
+    padding: 20px;
+    border: 1px solid #DDDDDD;
+    border-radius: 12px;
+    background: #F5F5F5;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.compteur span {
+    color: #333333;
+    font-size: 14px;
+}
+
+.compteur strong {
+    font-size: 27px;
+    color: #000000;
+}
+
+/* En attente */
+.compteur.attente {
+    background: #FFF0CC;
+    border: 1px solid #FFF0CC;
+}
+
+.compteur.attente span,
+.compteur.attente strong {
+    color: #8A5A00;
+}
+
+/* Acceptées */
+.compteur.accepte {
+    background: #E5F3E9;
+    border: 1px solid #E5F3E9;
+}
+
+.compteur.accepte span,
+.compteur.accepte strong {
+    color: #216B37;
+}
+
+/* Refusées */
+.compteur.refuse {
+    background: #FCE5E7;
+    border: 1px solid #FCE5E7;
+}
+
+.compteur.refuse span,
+.compteur.refuse strong {
+    color: #B80015;
+}
+
+/* FILTRE */
+
+.filtre-inscriptions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.filtre-inscriptions label {
+    font-weight: 700;
+}
+
+.filtre-inscriptions select {
+    padding: 10px 15px;
+    border: 1px solid #DDDDDD;
+    border-radius: 6px;
+    background: #FFFFFF;
+    font-size: 14px;
+}
+
+/* TABLEAU */
+
+.tableau-inscriptions {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #DDDDDD;
+    border-radius: 10px;
+}
+
+.tableau-inscriptions table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    min-width: 850px;
+}
+
+.tableau-inscriptions th {
+    background: #E2001A;
+    color: #FFFFFF;
+    padding: 16px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.tableau-inscriptions td {
+    padding: 16px;
+    border-bottom: 1px solid #DDDDDD;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.tableau-inscriptions tbody tr:hover {
+    background: #F5F5F5;
+}
+
+.tableau-inscriptions td strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.tableau-inscriptions td small {
+    display: block;
+    color: #666666;
+    margin-top: 4px;
+}
+
+/* STATUTS */
+
+.statut {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.statut-en_attente {
+    background: #FFF0CC;
+    color: #8A5A00;
+}
+
+.statut-accepte {
+    background: #E5F3E9;
+    color: #216B37;
+}
+
+.statut-refuse {
+    background: #FCE5E7;
+    color: #B80015;
+}
+
+/* ACTIONS */
+
+.actions-inscription {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.actions-inscription button {
+    border: none;
+    padding: 9px 13px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.btn-accepter {
+    background: #E5F3E9;
+    color: #216B37;
+}
+
+.btn-accepter:hover {
+    background: #278443;
+    color: #FFFFFF;
+}
+
+.btn-refuser {
+    background: #FCE5E7;
+    color: #B80015;
+}
+
+.btn-refuser:hover {
+    background: #E2001A;
+    color: #FFFFFF;
+}
+
+.action-terminee {
+    color: #666666;
+    font-size: 13px;
+}
+
+/* AUCUNE INSCRIPTION */
+
+.inscriptions-vides {
+    padding: 35px;
+    text-align: center;
+    background: #F5F5F5;
+    border: 1px solid #DDDDDD;
+    border-radius: 10px;
+    color: #666666;
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    .gestion-inscriptions {
+        width: 94%;
+        margin: 30px auto;
+    }
+
+    .inscriptions-compteurs {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .filtre-inscriptions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* =========================================
+   FILTRES
+========================================= */
+
+.filtre-inscriptions {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #F5F5F5;
+    border: 1px solid #DDDDDD;
+    border-radius: 10px;
+}
+
+.filtre-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.filtre-champ label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #333333;
+}
+
+.filtre-champ select,
+.filtre-champ input {
+    height: 42px;
+    min-width: 180px;
+    padding: 0 12px;
+    border: 1px solid #DDDDDD;
+    border-radius: 6px;
+    background: #FFFFFF;
+    font-size: 14px;
+    outline: none;
+}
+
+.filtre-champ input:focus,
+.filtre-champ select:focus {
+    border-color: #E2001A;
+}
+
+.recherche-champ input {
+    min-width: 220px;
+}
+
+.btn-filtrer {
+    height: 42px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 6px;
+    background: #E2001A;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-filtrer:hover {
+    background: #B80015;
+}
+
+.btn-reinitialiser {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    border: 1px solid #DDDDDD;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #333333;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-reinitialiser:hover {
+    background: #EEEEEE;
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    .filtre-inscriptions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filtre-champ select,
+    .filtre-champ input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .btn-filtrer,
+    .btn-reinitialiser {
+        justify-content: center;
+        width: 100%;
+    }
+}
