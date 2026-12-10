@@ -77,14 +77,9 @@ switch($page) {
         break;
 
 
-
     // ==========================
     // Bénévole
     // ==========================
-
-// ==========================
-// Bénévole
-// ==========================
 
     case 'listeactivite':
         require_once("view/benevole/liste_activite.php");
@@ -117,11 +112,15 @@ switch($page) {
     case 'historique_activites':
         require_once("view/responsable/historique_activites.php");
         break;
-        
 
     // ==========================
-    // Page par défaut
+    // Administrateur
     // ==========================
+
+    case 'gestionutilisateurs':
+        require_once("view/administrateur/utilisateurs.php");
+        break;
+        
     // ==========================
     // Pages du footer
     // ==========================
@@ -156,9 +155,6 @@ switch($page) {
     default:
         require_once("view/accueil.php");
         break;
-
-
-
 
 }
 

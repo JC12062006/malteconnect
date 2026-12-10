@@ -473,7 +473,7 @@
 
  
 
-            <!-- ==========================
+                <!-- ==========================
                  ESPACE ADMINISTRATEUR
                  ========================== -->
 
@@ -512,84 +512,26 @@
 
                     </a>
 
-                    <a href="index.php?page=gestionetablissements"
+                    <a href="index.php?page=bilan_activite"
                        class="carte-fonctionnalite">
 
-                        <h3>Les établissements</h3>
+                        <h3>Saisir un bilan</h3>
 
                         <p>
-                            Gérez les établissements scolaires
-                            partenaires.
+                            Renseignez les résultats d'une activité terminée.
                         </p>
 
                         <span>Accéder &rarr;</span>
 
                     </a>
 
-                    <a href="index.php?page=gestionlieux"
+                    <a href="index.php?page=historique_activites"
                        class="carte-fonctionnalite">
 
-                        <h3>Les lieux</h3>
+                        <h3>Historique des activités</h3>
 
                         <p>
-                            Gérez les lieux de rendez-vous
-                            des activités.
-                        </p>
-
-                        <span>Accéder &rarr;</span>
-
-                    </a>
-
-                    <a href="index.php?page=gestiontypesactivites"
-                       class="carte-fonctionnalite">
-
-                        <h3>Types d'activités</h3>
-
-                        <p>
-                            Gérez les catégories
-                            d'activités solidaires.
-                        </p>
-
-                        <span>Accéder &rarr;</span>
-
-                    </a>
-
-                    <a href="index.php?page=activitesresponsable"
-                       class="carte-fonctionnalite">
-
-                        <h3>Gestion des activités</h3>
-
-                        <p>
-                            Consultez et administrez
-                            les activités.
-                        </p>
-
-                        <span>Accéder &rarr;</span>
-
-                    </a>
-
-                    <a href="index.php?page=gestioninscriptions"
-                       class="carte-fonctionnalite">
-
-                        <h3>Gestion des inscriptions</h3>
-
-                        <p>
-                            Supervisez les inscriptions
-                            des bénévoles.
-                        </p>
-
-                        <span>Accéder &rarr;</span>
-
-                    </a>
-
-                    <a href="index.php?page=gestionbilans"
-                       class="carte-fonctionnalite">
-
-                        <h3>Gestion des bilans</h3>
-
-                        <p>
-                            Consultez les bilans
-                            des activités réalisées.
+                            Consultez les activités clôturées et leurs bilans.
                         </p>
 
                         <span>Accéder &rarr;</span>

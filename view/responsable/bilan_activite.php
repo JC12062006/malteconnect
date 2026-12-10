@@ -1,8 +1,19 @@
 <?php
+if (!defined('ROOT') || !in_array((int) ($_SESSION['user']['id_role'] ?? 0), [2, 3], true)) {
+    http_response_code(403);
+    exit('Accès interdit.');
+}
+
 $message = "";
 $erreur = false;
 
 if (isset($_POST['cloturer'])) {
+    if (!is_string($_POST['csrf'] ?? null)
+        || !hash_equals($_SESSION['csrf_formulaire'], $_POST['csrf'])) {
+        http_response_code(403);
+        exit('Requête invalide.');
+    }
+
     $id_activite = filter_input(INPUT_POST, 'id_activite', FILTER_VALIDATE_INT) ?: 0;
     $nb_homme = filter_input(INPUT_POST, 'nb_homme', FILTER_VALIDATE_INT);
     $nb_femme = filter_input(INPUT_POST, 'nb_femme', FILTER_VALIDATE_INT);
@@ -104,6 +115,7 @@ $en_cours = $bdd->query("
             <?php if ($terminee) { ?>
                 <form method="POST" action="" class="formulaire">
                     <h4>Bilan de l'activité</h4>
+                    <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf_formulaire']) ?>">
                     <input type="hidden" name="id_activite" value="<?= (int)$a['id'] ?>">
 
                     <label for="nb_homme_<?= (int)$a['id'] ?>">Nombre d'hommes</label>
