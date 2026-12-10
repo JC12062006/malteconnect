@@ -71,9 +71,11 @@
 
 <?php } elseif ($page == 'activitesresponsable'
     || $page == 'bilan_activite'
-    || $page == 'historique_activites') { ?>
+    || $page == 'historique_activites' 
+    || $page == 'gestion_inscriptions'){ ?>
 
     <link rel="stylesheet" href="css/responsable.css">
+    <link rel="stylesheet" href="css/gestion_inscrits.css">
 
 <!-- ==========================
      ADMINISTRATEUR

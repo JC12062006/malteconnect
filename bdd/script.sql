@@ -73,6 +73,9 @@ CREATE TABLE inscription (
     FOREIGN KEY (id_activite) REFERENCES activite(id),
 
     UNIQUE (id_utilisateur, id_activite)
+    
+    ALTER TABLE inscription
+    MODIFY statut VARCHAR(255) NOT NULL DEFAULT 'en_attente';
 );
 
 
