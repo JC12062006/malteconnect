@@ -7,25 +7,57 @@
 
     <title>Malte Connect</title>
 
+    <!-- CSS commun à toutes les pages -->
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/header-footer.css">
-    <link rel="stylesheet" href="css/accueil.css">
-    <link rel="stylesheet" href="css/inscription.css">
-    <link rel="stylesheet" href="css/connexion.css">
-    <link rel="stylesheet" href="css/creation_activites.css">
-    <link rel="stylesheet" href="css/footer-pages.css">
 
+    <!-- CSS spécifique à la page demandée -->
+    <?php if ($page == 'accueil') { ?>
 
-    <link rel="stylesheet" href="css/profil.css">
-    <link rel="stylesheet" href="css/liste_activite.css">
-    <link rel="stylesheet" href="css/mes_inscriptions.css">
+        <?php if (empty($_SESSION['user'])) { ?>
+            <link rel="stylesheet" href="css/accueil.css">
+        <?php } else { ?>
+            <link rel="stylesheet" href="css/accueil_connecte.css">
 
-<?php if (isset($page) && $page == 'gestionutilisateurs') { ?>        
-<link rel="stylesheet" href="css/admin.css">
+            <?php if ($_SESSION['user']['id_role'] == 1) { ?>
+                <link rel="stylesheet" href="css/liste_activite.css">
+            <?php } ?>
+        <?php } ?>
+
+    <?php } elseif ($page == 'inscription') { ?>
+        <link rel="stylesheet" href="css/inscription.css">
+
+    <?php } elseif ($page == 'connexion') { ?>
+        <link rel="stylesheet" href="css/connexion.css">
+
+    <?php } elseif ($page == 'profil') { ?>
+        <link rel="stylesheet" href="css/profil.css">
+
+    <?php } elseif ($page == 'listeactivite') { ?>
+        <link rel="stylesheet" href="css/liste_activite.css">
+
+    <?php } elseif ($page == 'mesinscriptions') { ?>
+        <link rel="stylesheet" href="css/liste_activite.css">
+        <link rel="stylesheet" href="css/mes_inscriptions.css">
+
+    <?php } elseif ($page == 'activitesresponsable'
+        || $page == 'bilan_activite'
+        || $page == 'historique_activites') { ?>
+        <link rel="stylesheet" href="css/creation_activites.css">
+
+    <?php } elseif ($page == 'gestionutilisateurs') { ?>
+        <link rel="stylesheet" href="css/admin.css">
         <script src="js/admin.js" defer></script>
-    <?php } ?>
 
-    <script src="js/script.js" defer></script>
+    <?php } elseif ($page == 'petitdejeuner'
+        || $page == 'maraudes'
+        || $page == 'collectes'
+        || $page == 'contact'
+        || $page == 'aide'
+        || $page == 'mentionslegales'
+        || $page == 'confidentialite') { ?>
+        <link rel="stylesheet" href="css/footer-pages.css">
+    <?php } ?>
 
 </head>
 
@@ -74,6 +106,12 @@
 
             <a href="index.php?page=activitesresponsable">
                 Gestion des activités
+            </a>
+
+        <?php } elseif ($_SESSION['user']['id_role'] == 3) { ?>
+
+            <a href="index.php?page=gestionutilisateurs">
+                Gestion des utilisateurs
             </a>
 
         <?php } ?>

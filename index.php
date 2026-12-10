@@ -61,7 +61,30 @@ switch($page) {
     // ==========================
 
     case 'accueil':
-        require_once("view/accueil.php");
+
+        if (empty($_SESSION['user'])) {
+
+            require_once("view/accueil.php");
+
+        } elseif ($_SESSION['user']['id_role'] == 1) {
+
+            require_once("view/benevole/accueil_benevole.php");
+
+        } elseif ($_SESSION['user']['id_role'] == 2) {
+
+            require_once("view/responsable/accueil_responsable.php");
+
+        } elseif ($_SESSION['user']['id_role'] == 3) {
+
+            require_once("view/administrateur/accueil_admin.php");
+
+        } else {
+
+            http_response_code(403);
+            exit("Rôle utilisateur inconnu.");
+
+        }
+
         break;
 
     // ==========================
@@ -74,6 +97,10 @@ switch($page) {
 
     case 'inscription':
         require_once("view/utilisateur/inscription.php");
+        break;
+
+    case 'profil':
+        require_once("view/utilisateur/profil.php");
         break;
 
 
@@ -91,10 +118,6 @@ switch($page) {
 
     case 'mesdisponibilites':
         require_once("view/benevole/disponibilite.php");
-        break;
-
-    case 'profil':
-        require_once("view/utilisateur/profil.php");
         break;
 
     // ==========================
@@ -152,9 +175,14 @@ switch($page) {
     case 'confidentialite':
         require_once("view/commun/confidentialite.php");
         break;
+
+    // ==========================
+    // Page par défaut
+    // ==========================
+
     default:
-        require_once("view/accueil.php");
-        break;
+        header("Location: index.php?page=accueil");
+        exit;
 
 }
 
