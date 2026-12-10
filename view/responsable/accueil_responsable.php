@@ -10,6 +10,7 @@ $prenom = $_SESSION['user']['prenom'];
 ?>
 
 <main class="contenu">
+
     <section class="accueil-connecte">
 
         <div class="bienvenue">
@@ -45,29 +46,42 @@ $prenom = $_SESSION['user']['prenom'];
 
             </a>
 
-            <a href="index.php?page=gestioninscriptions"
+            <a href="index.php?page=bilan_activite"
                class="carte-fonctionnalite">
 
-                <h3>Gestion des inscriptions</h3>
+                <h3>Saisir un bilan</h3>
 
                 <p>
-                    Consultez et validez les demandes
-                    de participation.
+                    Renseignez les résultats
+                    des activités terminées.
                 </p>
 
                 <span>Accéder &rarr;</span>
 
             </a>
 
-
-            <a href="index.php?page=statistiques"
+            <a href="index.php?page=historique_activites"
                class="carte-fonctionnalite">
 
-                <h3>Statistiques</h3>
+                <h3>Historique des activités</h3>
 
                 <p>
-                    Consultez les résultats
-                    des actions solidaires.
+                    Consultez les activités clôturées
+                    et leurs bilans.
+                </p>
+
+                <span>Accéder &rarr;</span>
+
+            </a>
+
+            <a href="index.php?page=profil"
+               class="carte-fonctionnalite">
+
+                <h3>Mon profil</h3>
+
+                <p>
+                    Consultez et modifiez
+                    vos informations personnelles.
                 </p>
 
                 <span>Accéder &rarr;</span>
@@ -77,4 +91,5 @@ $prenom = $_SESSION['user']['prenom'];
         </div>
 
     </section>
+
 </main>
