@@ -207,11 +207,13 @@
 
                 </div>
 
+
+
             <!-- ==========================
                  ESPACE RESPONSABLE
                  ========================== -->
-
-            <?php } elseif ($id_role == 2) { ?>
+            
+                 <?php } elseif ($id_role == 2) { ?>
 
                 <div class="bienvenue">
 
@@ -227,6 +229,53 @@
                     </p>
 
                 </div>
+
+        <?php
+// Si $bdd n'est pas déjà inclus plus haut dans index.php ou accueil.php
+
+$req = $bdd->prepare("
+    SELECT 
+        a.id,
+        a.titre,
+        a.descriptions,
+        a.date_activite,
+        a.heure_debut,
+        a.heure_fin,
+        a.nb_place,
+        t.libelle AS type_activite,
+        l.adresse,
+        l.code_postal,
+        l.ville,
+        (SELECT COUNT(*) FROM inscription i WHERE i.id_activite = a.id) AS nb_inscrits
+    FROM activite a
+    JOIN type_activite t ON t.id = a.id_type_activite
+    JOIN lieu l ON l.id = a.id_lieu
+    WHERE CONCAT(a.date_activite, ' ', a.heure_fin) >= NOW()
+    ORDER BY a.date_activite ASC, a.heure_debut ASC
+");
+$req->execute();
+$activites = $req->fetchAll(PDO::FETCH_ASSOC);
+?>
+
+<h2>Prochaines activités</h2>
+
+<?php if (empty($activites)) { ?>
+    <p>Aucune prochaine activité prévue pour le moment.</p>
+<?php } else { ?>
+  
+            <?php foreach ($activites as $act) { ?>
+                    <p>Titre: <?= htmlspecialchars($act['titre']) ?></p>
+                    <p>Type: <?= htmlspecialchars($act['type_activite']) ?></p>
+                    <p>Description: <?= htmlspecialchars($act['descriptions']) ?></p>
+                    <p>Date: <?= date('d/m/Y', strtotime($act['date_activite'])) ?></p>
+                    <p>Horaires: <?= substr($act['heure_debut'], 0, 5) ?> - <?= substr($act['heure_fin'], 0, 5) ?></p>
+                    <p>Lieu: <?= htmlspecialchars($act['adresse'] . ', ' . $act['code_postal'] . ' ' . $act['ville']) ?></p>
+                    <p>Inscrits:<?= (int)$act['nb_inscrits'] ?> / <?= (int)$act['nb_place'] ?></p>
+            <?php } ?>
+
+<?php } ?>
+
+
 
                 <h2>Mes fonctionnalités</h2>
 
