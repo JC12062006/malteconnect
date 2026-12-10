@@ -1,3 +1,7 @@
+<?php 
+/** @var string $page **/ 
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
