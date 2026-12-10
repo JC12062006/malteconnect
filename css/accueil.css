@@ -56,7 +56,7 @@ h1 {
     margin: 45px 20px 12px;
     color: var(--noir);
 }
-
+ 
 body > h2 {
     text-align: center;
     font-size: var(--taille-texte);
@@ -444,6 +444,8 @@ body > h2 {
     outline: 2px solid var(--rouge);
     outline-offset: 3px;
 }
+
+
 
 /* ==========================
    Responsive
