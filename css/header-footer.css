@@ -167,3 +167,10 @@
         margin: 20px auto;
     }
 }
+/* Changement de couleur au survol des liens */
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+    color: var(--rouge);
+    transition: color 0.3s;
+}
