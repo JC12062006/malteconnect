@@ -112,6 +112,12 @@
                 Gestion des activités
             </a>
 
+            <a href="index.php?page=gestion_inscriptions">
+                Gestion des inscriptions
+            </a>
+
+
+
         <?php } elseif ($_SESSION['user']['id_role'] == 3) { ?>
 
             <a href="index.php?page=gestionutilisateurs">
