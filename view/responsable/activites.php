@@ -1,4 +1,9 @@
 <?php
+if (!defined('ROOT') || !in_array((int) ($_SESSION['user']['id_role'] ?? 0), [2], true)) {
+    http_response_code(403);
+    exit('Accès interdit.');
+}
+
 $message = "";
 $erreur = false;
 

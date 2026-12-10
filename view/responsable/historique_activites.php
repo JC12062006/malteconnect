@@ -1,4 +1,9 @@
 <?php
+if (!defined('ROOT') || !in_array((int) ($_SESSION['user']['id_role'] ?? 0), [2, 3], true)) {
+    http_response_code(403);
+    exit('Accès interdit.');
+}
+
 $historique = $bdd->query("
     SELECT a.titre, a.descriptions, a.date_activite, a.heure_debut, a.heure_fin, a.nb_place,
            t.libelle AS type, l.ville, l.adresse, l.code_postal,

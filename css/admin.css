@@ -1,0 +1,111 @@
+/* ==========================
+   Espace administrateur
+   ========================== */
+.admin-page {
+    padding-top: 32px;
+    padding-bottom: 48px;
+}
+.admin-page [hidden] { display: none !important; }
+.admin-page .admin-retour {
+    display: inline-block;
+    color: var(--gris-fonce);
+    font-weight: var(--gras);
+    margin-bottom: 18px;
+}
+.admin-page .admin-retour:hover { color: var(--rouge); }
+.admin-page .admin-entete {
+    background: var(--gris-clair);
+    border-left: 5px solid var(--rouge);
+    border-radius: var(--radius-carte);
+    padding: 28px;
+    margin-bottom: 24px;
+}
+.admin-page .admin-sur-titre {
+    color: var(--rouge-fonce);
+    font-size: 13px;
+    font-weight: var(--gras);
+    letter-spacing: 1px;
+}
+.admin-page h1 { margin: 8px 0; }
+.admin-page .admin-entete p { margin: 0; color: var(--gris-fonce); }
+.admin-page .admin-statistiques {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+.admin-page .admin-stat {
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius-carte);
+    padding: 20px;
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+    transition: transform var(--transition), border-color var(--transition);
+}
+.admin-page .admin-stat:hover { transform: translateY(-3px); border-color: var(--rouge); }
+.admin-page .admin-stat span { display: block; color: var(--gris); font-size: 14px; }
+.admin-page .admin-stat strong { display: block; font-size: 34px; color: var(--rouge); }
+.admin-page .admin-panneau {
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius-carte);
+    background: var(--blanc);
+    padding: 24px;
+    box-shadow: var(--ombre);
+}
+.admin-page .admin-panneau h2 { margin-top: 0; }
+.admin-page .admin-filtres {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.admin-page label { display: block; font-weight: var(--gras); margin-bottom: 6px; }
+.admin-page input, .admin-page select {
+    width: 100%;
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius);
+    padding: 11px 12px;
+    color: var(--gris-fonce);
+    background: var(--blanc);
+    font: inherit;
+}
+.admin-page :is(input, select, button, a):focus-visible {
+    outline: 2px solid var(--rouge);
+    outline-offset: 3px;
+}
+.admin-page #admin-compteur, .admin-page .admin-note { color: var(--gris); font-size: 14px; }
+.admin-page .admin-tableau { overflow-x: auto; }
+.admin-page table { border-collapse: collapse; width: 100%; min-width: 640px; }
+.admin-page th, .admin-page td { padding: 15px 12px; text-align: left; border-bottom: 1px solid var(--bordure); }
+.admin-page th { background: var(--gris-clair); font-size: 14px; color: var(--gris-fonce); }
+.admin-page tbody tr:hover { background: #fafafa; }
+.admin-page .admin-identite strong, .admin-page .admin-identite span { display: block; overflow-wrap: anywhere; }
+.admin-page .admin-identite span { color: var(--gris); font-size: 14px; }
+.admin-page .admin-role {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: var(--radius-bouton);
+    font-weight: var(--gras);
+    font-size: 13px;
+    color: var(--gris-fonce);
+    background: var(--gris-clair);
+}
+.admin-page .role-1 { background: var(--confirmation); }
+.admin-page .role-2 { background: var(--attente); }
+.admin-page .role-3 { background: #fde9ec; color: var(--rouge-fonce); }
+.admin-page .admin-form-role { display: flex; align-items: center; gap: 8px; margin: 0; }
+.admin-page .admin-form-role select { width: auto; max-width: 165px; }
+.admin-page .admin-form-role .bouton { font-size: 14px; padding: 10px 16px; }
+.admin-page .admin-protege { color: var(--gris); font-size: 14px; }
+.admin-page .admin-message { padding: 14px 18px; border-left: 4px solid var(--rouge); background: var(--gris-clair); border-radius: var(--radius); }
+.admin-page #admin-vide { padding: 20px; text-align: center; color: var(--gris); }
+@media (max-width: 760px) {
+    .admin-page .admin-statistiques { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-page .admin-filtres { grid-template-columns: 1fr; }
+    .admin-page .admin-panneau, .admin-page .admin-entete { padding: 16px; }
+    .admin-page .admin-stat { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .admin-page .admin-stat { transition: none; }
+    .admin-page .admin-stat:hover { transform: none; }
+}
