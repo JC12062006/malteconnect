@@ -81,8 +81,7 @@
             </div>
 
         </div>
-
-        <!-- Carte 3 -->
+    <!-- Carte 3 -->
 
         <div class="carte">
 

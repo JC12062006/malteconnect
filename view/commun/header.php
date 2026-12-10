@@ -1,4 +1,4 @@
-<?php 
+<?php
 /** @var string $page **/ 
 ?>
 
@@ -124,7 +124,7 @@
         </a>
 
         <a href="index.php?page=inscription" class="bouton">
-            Inscription
+            Inscription 
         </a>
 
     <?php } else { ?>
@@ -148,6 +148,12 @@
             <a href="index.php?page=activitesresponsable">
                 Gestion des activités
             </a>
+
+            <a href="index.php?page=gestion_inscriptions">
+                Gestion des inscriptions
+            </a>
+
+
 
         <?php } elseif ($_SESSION['user']['id_role'] == 3) { ?>
 

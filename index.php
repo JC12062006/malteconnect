@@ -136,6 +136,10 @@ switch($page) {
         require_once("view/responsable/historique_activites.php");
         break;
 
+    case 'gestion_inscriptions':
+        require_once("view/responsable/gestion_inscriptions.php");
+        break;
+
     // ==========================
     // Administrateur
     // ==========================
