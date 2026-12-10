@@ -20,8 +20,8 @@
     <link rel="stylesheet" href="css/liste_activite.css">
     <link rel="stylesheet" href="css/mes_inscriptions.css">
 
-    <?php if ($page == 'gestionutilisateurs') { ?>
-        <link rel="stylesheet" href="css/admin.css">
+<?php if (isset($page) && $page == 'gestionutilisateurs') { ?>        
+<link rel="stylesheet" href="css/admin.css">
         <script src="js/admin.js" defer></script>
     <?php } ?>
 
