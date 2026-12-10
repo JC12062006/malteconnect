@@ -82,3 +82,107 @@
         text-align: center;
     }
 }
+/* Formulaire de contact */
+
+.page-footer form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-moyen);
+    max-width: 800px;
+    margin: 30px auto;
+}
+
+.page-footer form label {
+    font-weight: var(--gras);
+    color: var(--gris-fonce);
+}
+
+.page-footer form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.page-footer form select,
+.page-footer form textarea {
+    width: 100%;
+    padding: 18px;
+    background-color: #efeeeb;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: var(--taille-texte);
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+/* Survol des champs */
+
+.page-footer form input:hover,
+.page-footer form select:hover,
+.page-footer form textarea:hover {
+    border-color: var(--rouge);
+}
+
+/* Sélection des champs */
+
+.page-footer form input:focus,
+.page-footer form select:focus,
+.page-footer form textarea:focus {
+    outline: 2px solid var(--rouge);
+    border-color: var(--rouge);
+    background-color: var(--blanc);
+}
+
+/* Zone de message */
+
+.page-footer form textarea {
+    min-height: 180px;
+    resize: vertical;
+}
+
+/* Bouton envoyer */
+
+.page-footer form button {
+    background-color: var(--rouge);
+    color: var(--blanc);
+    padding: 15px 35px;
+    border: none;
+    border-radius: 30px;
+    font-weight: var(--gras);
+    font-size: var(--taille-texte);
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.page-footer form button:hover {
+    background-color: var(--gris-fonce);
+}
+
+/* Adaptation aux téléphones */
+
+@media (max-width: 768px) {
+    .page-footer form {
+        width: 100%;
+    }
+
+    .page-footer form button {
+        width: 100%;
+    }
+}
+/* Messages du formulaire de contact */
+
+.contact-succes,
+.contact-erreur {
+    padding: var(--espace-moyen);
+    margin-bottom: var(--espace-moyen);
+    border-radius: 6px;
+    font-weight: var(--gras);
+}
+
+.contact-succes {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    border: 1px solid #2e7d32;
+}
+
+.contact-erreur {
+    background-color: #ffebee;
+    color: #b71c1c;
+    border: 1px solid #c62828;
+}

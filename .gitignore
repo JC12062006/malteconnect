@@ -1,0 +1,5 @@
+# Bibliothèques installées par Composer
+/vendor/
+
+# Fichiers de configuration confidentiels
+.env
