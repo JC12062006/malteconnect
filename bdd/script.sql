@@ -53,6 +53,7 @@ CREATE TABLE activite (
     heure_debut TIME NOT NULL,
     heure_fin TIME NOT NULL,
     nb_place INT NOT NULL,
+    cloturee BOOLEAN NOT NULL DEFAULT FALSE,
     id_type_activite INT NOT NULL,
     id_lieu INT NOT NULL,
 
