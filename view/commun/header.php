@@ -1,4 +1,4 @@
-<?php 
+<?php
 /** @var string $page **/ 
 ?>
 
@@ -87,7 +87,7 @@
         </a>
 
         <a href="index.php?page=inscription" class="bouton">
-            Inscription
+            Inscription 
         </a>
 
     <?php } else { ?>
