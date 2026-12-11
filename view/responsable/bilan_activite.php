@@ -78,8 +78,8 @@ $en_cours = $bdd->query("
 ")->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<main class="contenu">
-    <?php require __DIR__ . '/nav_activites.php'; ?>
+<main class="contenu gestion-page">
+        <?php require __DIR__ . '/nav_activites.php'; ?>
 
     <?php if ($message !== "") { ?>
         <p class="message-info <?= $erreur ? 'message-erreur' : 'message-succes' ?>">
@@ -88,6 +88,8 @@ $en_cours = $bdd->query("
     <?php } ?>
 
     <h2>Saisir un bilan et clôturer une activité</h2>
+    <br>
+
 
     <?php if (empty($en_cours)) { ?>
         <p>Aucune activité à clôturer pour le moment.</p>
