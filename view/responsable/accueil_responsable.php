@@ -85,7 +85,7 @@ $prenom = $_SESSION['user']['prenom'];
             </strong>
 
             <span>
-                Demandes en attente
+                En attente de confirmation
             </span>
 
         </a>
