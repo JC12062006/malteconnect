@@ -4,8 +4,8 @@ use PHPMailer\PHPMailer\PHPMailer;
 
 session_start();
 
-require_once __DIR__ . '/vendor/autoload.php'; // Chargement des identifiants confidentiels
-$config = parse_ini_file(__DIR__ . '/.env', false, INI_SCANNER_RAW);
+// Chargement des bibliothèques Composer
+require_once __DIR__ . '/vendor/autoload.php';
 
 // Vérification de la méthode d'envoi
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -58,10 +58,21 @@ try {
 
     // Chargement de la configuration confidentielle
     $dotenv = Dotenv\Dotenv::createImmutable(
-        'C:/xampp/malteconnect-config'
+        dirname(__DIR__, 3) . '/malteconnect-config'
     );
 
     $dotenv->load();
+
+    // Vérification des paramètres SMTP
+    $dotenv->required([
+        'SMTP_HOST',
+        'SMTP_PORT',
+        'SMTP_USERNAME',
+        'SMTP_PASSWORD',
+        'SMTP_FROM',
+        'SMTP_FROM_NAME',
+        'SMTP_TO'
+    ])->notEmpty();
 
     // Configuration de PHPMailer
     $mail = new PHPMailer(true);
@@ -70,7 +81,7 @@ try {
     $mail->Host = $_ENV['SMTP_HOST'];
     $mail->SMTPAuth = true;
     $mail->Username = $_ENV['SMTP_USERNAME'];
-$mail->Password = $_ENV['SMTP_PASSWORD'];
+    $mail->Password = $_ENV['SMTP_PASSWORD'];
     $mail->Port = (int) $_ENV['SMTP_PORT'];
 
     $mail->SMTPSecure = $mail->Port === 465
@@ -110,6 +121,9 @@ $mail->Password = $_ENV['SMTP_PASSWORD'];
         'Votre message a bien été envoyé.';
 
 } catch (\Throwable $e) {
+
+    // Enregistrement de l'erreur dans les journaux PHP
+    error_log($e->getMessage());
 
     $_SESSION['contact_erreur'] =
         'Impossible d’envoyer le message. Veuillez réessayer.';
