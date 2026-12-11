@@ -58,8 +58,9 @@ try {
 
     // Chargement de la configuration confidentielle
     $dotenv = Dotenv\Dotenv::createImmutable(
-    dirname(__DIR__, 2) . '/malteconnect-config'
+        dirname($_SERVER['DOCUMENT_ROOT']) . '/malteconnect-config'
     );
+
 
     $dotenv->load();
 
