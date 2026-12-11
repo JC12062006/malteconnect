@@ -140,6 +140,10 @@ switch($page) {
         require_once("view/responsable/gestion_inscriptions.php");
         break;
 
+    case 'planning':
+        require_once("view/responsable/liste_activites.php");
+        break;
+
     // ==========================
     // Administrateur
     // ==========================
