@@ -174,3 +174,27 @@
     color: var(--rouge);
     transition: color 0.3s;
 }
+/* Effet de survol du menu de navigation */
+
+.site-header nav a:hover {
+    font-weight: var(--gras);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+/* Animation du logo au survol */
+
+.site-header img {
+    transition: transform 0.3s ease;
+}
+
+.site-header img:hover {
+    transform: scale(1.08);
+}
+
+/* Aucun soulignement sur le logo et le titre */
+
+.site-header a:not(nav a):hover {
+    text-decoration: none;
+}
+
