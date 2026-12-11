@@ -1,3 +1,4 @@
+
 <?php
 
 if (!defined('ROOT') || ($_SESSION['user']['id_role'] ?? 0) != 2) {
@@ -14,62 +15,51 @@ $prenom = $_SESSION['user']['prenom'];
 $req_compteurs = $bdd->prepare("
     SELECT
         COALESCE(SUM(
-            CASE
-                WHEN i.statut = 'accepte' THEN 1
-                ELSE 0
-            END
+            CASE WHEN i.statut = 'accepte' THEN 1 ELSE 0 END
         ), 0) AS confirmee,
 
         COALESCE(SUM(
-            CASE
-                WHEN i.statut = 'en_attente' THEN 1
-                ELSE 0
-            END
+            CASE WHEN i.statut = 'en_attente' THEN 1 ELSE 0 END
         ), 0) AS en_attente
 
     FROM inscription i
+    INNER JOIN activite a ON a.id = i.id_activite
 
-    INNER JOIN activite a
-        ON a.id = i.id_activite
-
-    WHERE TIMESTAMP(
-        a.date_activite,
-        a.heure_fin
-    ) >= NOW()
+    WHERE TIMESTAMP(a.date_activite, a.heure_fin) >= NOW()
 ");
 
 $req_compteurs->execute();
-
 $compteurs = $req_compteurs->fetch(PDO::FETCH_ASSOC);
 
 
-        $req = $bdd->prepare("
-            SELECT a.titre,
-                a.date_activite,
-                a.heure_debut,
-                a.heure_fin,
-                l.ville
+/* ==========================
+   TROIS PROCHAINES ACTIVITÉS
+========================== */
 
-            FROM activite a
+$req = $bdd->prepare("
+    SELECT
+        a.titre,
+        a.date_activite,
+        a.heure_debut,
+        a.heure_fin,
+        l.ville
 
-            INNER JOIN lieu l
-                ON l.id = a.id_lieu
+    FROM activite a
 
-            WHERE TIMESTAMP(
-                a.date_activite,
-                a.heure_debut
-            ) > NOW()
+    INNER JOIN lieu l ON l.id = a.id_lieu
 
-            ORDER BY a.date_activite, a.heure_debut
+    WHERE TIMESTAMP(a.date_activite, a.heure_debut) > NOW()
 
-            LIMIT 3
-        ");
+    ORDER BY a.date_activite, a.heure_debut
 
-        $req->execute();
+    LIMIT 3
+");
 
-        $prochaines_activites = $req->fetchAll(PDO::FETCH_ASSOC);
+$req->execute();
+$prochaines_activites = $req->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
+
 
 <main class="contenu">
 
@@ -87,7 +77,6 @@ $compteurs = $req_compteurs->fetch(PDO::FETCH_ASSOC);
                 Organisez les activités solidaires
                 et coordonnez les bénévoles.
             </p>
-
         </div>
 
 <!-- ==========================
@@ -129,7 +118,6 @@ $compteurs = $req_compteurs->fetch(PDO::FETCH_ASSOC);
     </div>
 
     <!-- Titre du planning -->
-
     <div class="benevole-section-titre">
 
         <h2>Prochaines activités</h2>
