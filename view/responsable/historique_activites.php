@@ -18,7 +18,7 @@ $historique = $bdd->query("
 ")->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<main class="contenu">
+<main class="contenu gestion-page">
     <?php require __DIR__ . '/nav_activites.php'; ?>
 
     <h2>Historique des activités</h2>

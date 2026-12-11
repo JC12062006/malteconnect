@@ -92,7 +92,7 @@ if (isset($_POST['valider'])) {
 $types = $bdd->query("SELECT id, libelle FROM type_activite ORDER BY libelle")->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<main class="contenu">
+<main class="contenu gestion-page">
     <?php require __DIR__ . '/nav_activites.php'; ?>
 
     <?php if ($message !== "") { ?>

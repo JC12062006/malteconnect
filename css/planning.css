@@ -1,0 +1,262 @@
+
+
+/* ==========================
+   PLANNING DES ACTIVITÉS
+========================== */
+
+.planning-page {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+/* EN-TÊTE */
+
+.planning-entete {
+    margin-bottom: 30px;
+    padding-left: 18px;
+    border-left: 5px solid var(--rouge);
+}
+
+.planning-sur-titre {
+    color: var(--rouge-fonce);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.planning-entete h1 {
+    margin: 10px 0;
+    font-size: 28px;
+}
+
+.planning-entete > p:last-child {
+    color: var(--gris);
+}
+
+/* TITRE */
+
+.planning-section-titre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 18px;
+}
+
+.planning-section-titre h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.planning-section-titre span {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+/* GRILLE */
+
+.planning-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* CARTES */
+
+.planning-carte {
+    padding: 22px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius-carte);
+    box-shadow: var(--ombre);
+    transition: var(--transition);
+}
+
+.planning-carte:hover {
+    transform: translateY(-4px);
+    border-color: var(--rouge);
+}
+
+/* DATE ET CATÉGORIE */
+
+.planning-carte-haut {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.planning-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    min-height: 64px;
+    padding: 8px;
+    background: #FCE4E4;
+    color: var(--rouge-fonce);
+    border-radius: var(--radius);
+    line-height: 1.2;
+}
+
+.planning-date strong {
+    font-size: 27px;
+}
+
+.planning-date span {
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.planning-etiquette {
+    padding: 6px 12px;
+    background: #FCE5E7;
+    color: var(--rouge-fonce);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* INFORMATIONS */
+
+.planning-carte h3 {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+.planning-description {
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* DÉTAILS */
+
+.planning-details {
+    display: grid;
+    gap: 15px;
+    margin: 0;
+}
+
+.planning-details dt {
+    margin-bottom: 5px;
+    color: var(--gris);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.planning-details dd {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* AUCUNE ACTIVITÉ */
+
+.planning-vide {
+    padding: 30px;
+    text-align: center;
+    background: var(--gris-clair);
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius-carte);
+}
+
+.planning-vide p {
+    color: var(--gris);
+}
+
+
+.btn-supprimer {
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px 16px;
+    background: #fff;
+    color: #c8102e;
+    border: 2px solid #c8102e;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-supprimer:hover {
+    background: #c8102e;
+    color: #fff;
+}
+
+.btn-supprimer:focus-visible {
+    outline: 3px solid rgba(200, 16, 46, 0.4);
+    outline-offset: 2px;
+}
+
+
+
+.filtre-theme {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+.filtre-theme label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.filtre-theme select,
+.filtre-theme button,
+.filtre-theme a {
+    box-sizing: border-box;
+    height: 38px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 0.9rem;
+    background: #fff;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.filtre-theme a {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.filtre-theme button {
+    background: #e2001a;
+    border-color: #e2001a;
+    color: #fff;
+    cursor: pointer;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .planning-page {
+        width: 94%;
+    }
+
+    .planning-section-titre {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .planning-grille {
+        grid-template-columns: 1fr;
+    }
+}

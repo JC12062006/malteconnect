@@ -1,5 +1,5 @@
 <?php
-/** @var string $page **/ 
+/** @var string $page **/
 ?>
 
 <!DOCTYPE html>
@@ -78,11 +78,13 @@
 
 <?php } elseif ($page == 'activitesresponsable'
     || $page == 'bilan_activite'
-    || $page == 'historique_activites' 
-    || $page == 'gestion_inscriptions'){ ?>
+    || $page == 'historique_activites'
+    || $page == 'gestion_inscriptions'
+    || $page == 'planning'){ ?>
 
     <link rel="stylesheet" href="css/responsable.css">
     <link rel="stylesheet" href="css/gestion_inscrits.css">
+    <link rel="stylesheet" href="css/planning.css">
 
 <!-- ==========================
      ADMINISTRATEUR
@@ -154,6 +156,11 @@
 
         <?php } elseif ($_SESSION['user']['id_role'] == 2) { ?>
 
+
+            <a href="index.php?page=planning">
+                Activités à venir
+            </a>
+
             <a href="index.php?page=activitesresponsable">
                 Gestion des activités
             </a>
@@ -161,7 +168,6 @@
             <a href="index.php?page=gestion_inscriptions">
                 Gestion des inscriptions
             </a>
-
 
 
         <?php } elseif ($_SESSION['user']['id_role'] == 3) { ?>

@@ -120,14 +120,11 @@ $prochaines_activites = $req->fetchAll(PDO::FETCH_ASSOC);
     <!-- Titre du planning -->
     <div class="benevole-section-titre">
 
-        <h2>Prochaines activités</h2>
-
         <a class="benevole-lien"
-           href="index.php?page=listeactivite">
+   href="index.php?page=planning">
 
-            Tout le planning &rarr;
-
-        </a>
+    Tout le planning &rarr;
+</a>
 
     </div>
 

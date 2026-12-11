@@ -33,7 +33,6 @@
 .contenu > h2 {
     margin-top: 48px;
     padding-bottom: var(--espace-petit);
-    border-bottom: 2px solid var(--rouge);
 }
 
 /* Cartes d'activités */
@@ -95,6 +94,113 @@
     grid-column: 1 / -1;
 }
 
+/* ==========================
+   BILAN DES ACTIVITÉS
+========================== */
+
+.bilan-page {
+    width: 90%;
+    max-width: 760px;
+    margin: 35px auto;
+}
+
+.bilan-page h2 {
+    margin: 28px 0 20px;
+    padding-left: 14px;
+    border-left: 5px solid var(--rouge);
+    font-size: 24px;
+}
+
+.bilan-page .activite {
+    margin-bottom: 20px;
+    padding: 24px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius-carte);
+    box-shadow: var(--ombre);
+}
+
+.bilan-page .activite h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.bilan-page .activite p {
+    margin: 6px 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.bilan-page .formulaire {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: row;
+    column-gap: 16px;
+    row-gap: 6px;
+    width: 100%;
+    max-width: none;
+    margin: 18px 0 0;
+    padding: 18px 0 0;
+    border: 0;
+    border-top: 1px solid var(--bordure);
+    box-shadow: none;
+}
+
+.bilan-page .formulaire h4,
+.bilan-page .formulaire label,
+.bilan-page .formulaire textarea,
+.bilan-page .formulaire input[type="text"],
+.bilan-page .formulaire button {
+    grid-column: 1 / -1;
+}
+
+.bilan-page .formulaire h4 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+/* Hommes et femmes côte à côte */
+.bilan-page label[for^="nb_homme"] { grid-column: 1; grid-row: 2; }
+.bilan-page input[name="nb_homme"] { grid-column: 1; grid-row: 3; }
+.bilan-page label[for^="nb_femme"] { grid-column: 2; grid-row: 2; }
+.bilan-page input[name="nb_femme"] { grid-column: 2; grid-row: 3; }
+
+.bilan-page label {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bilan-page .formulaire input,
+.bilan-page .formulaire textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+}
+
+.bilan-page .formulaire textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.bilan-page .formulaire button {
+    justify-self: start;
+    margin-top: 12px;
+}
+
+.bilan-page .statut-attente {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 6px 12px;
+    background: #fff4d6;
+    color: #8a5a00;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
 /* Deux champs côte à côte dans une colonne */
 .formulaire-2col .ligne {
     display: grid;
@@ -107,4 +213,29 @@
     .formulaire-2col {
         grid-template-columns: 1fr;
     }
+}
+
+
+/* Même mise en page sur les 3 pages */
+html {
+    overflow-y: scroll; /* évite le décalage dû à la barre de défilement */
+}
+
+.gestion-page {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gestion-page > h2 {
+    margin: 48px 0 20px;
+    padding: 0 0 0 14px;
+    border-left: 5px solid var(--rouge);
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+/* Corrige le bord arrondi au-dessus de « Bilan de l'activité » */
+.bilan-page .formulaire {
+    border-radius: 0;
 }
