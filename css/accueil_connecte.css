@@ -148,6 +148,193 @@
     outline-offset: 3px;
 }
 
+
+/* ========== MALTE CONNECT - MINI-PLANNING ========== */
+
+.benevole-apercu {
+    --c-rouge: var(--rouge, #E2001A);
+    --c-rouge-fonce: var(--rouge-fonce, #B80015);
+    --c-gris: var(--gris, #666666);
+    --c-bordure: var(--bordure, #DDDDDD);
+
+    max-width: 1150px;
+    margin: 30px auto;
+}
+
+/* COMPTEURS */
+
+.benevole-indicateurs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+}
+
+.benevole-indicateur {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 25px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-carte, 16px);
+    text-decoration: none;
+    transition: var(--transition, 0.2s ease);
+    box-shadow: none;
+}
+
+.benevole-indicateur strong {
+    display: block;
+    font-size: 30px;
+}
+
+.benevole-indicateur span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Confirmées */
+
+.benevole-indicateur.confirme {
+    background: #E5F3E9;
+    border-color: #E5F3E9;
+}
+
+.benevole-indicateur.confirme strong,
+.benevole-indicateur.confirme span {
+    color: #216B37;
+}
+
+
+
+/* En attente */
+
+.benevole-indicateur.attente {
+    background: #FFF0CC;
+    border-color: #FFF0CC;
+}
+
+.benevole-indicateur.attente strong,
+.benevole-indicateur.attente span {
+    color: #8A5A00;
+}
+
+
+
+/* TITRE ET LIENS */
+
+.benevole-section-titre {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 16px;
+}
+
+.benevole-section-titre h2 {
+    margin: 0;
+    font-size: var(--taille-sous-titre, 22px);
+}
+
+.benevole-lien {
+    color: var(--c-rouge-fonce);
+    font-weight: var(--gras, 700);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.benevole-lien:hover {
+    text-decoration: underline;
+}
+
+/* LISTE DES ACTIVITÉS */
+
+.benevole-liste {
+    display: grid;
+    gap: 12px;
+}
+
+.benevole-ligne {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 22px;
+    background: var(--blanc, #FFFFFF);
+    border: 1px solid var(--c-bordure);
+    border-radius: var(--radius-carte, 16px);
+    transition: var(--transition, 0.2s ease);
+}
+
+.benevole-ligne:hover {
+    border-color: var(--c-rouge);
+}
+
+/* DATE */
+
+.benevole-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    min-height: 64px;
+    flex-shrink: 0;
+    padding: 8px;
+    line-height: 1.2;
+    background: #FCE4E4;
+    color: var(--c-rouge-fonce);
+    border-radius: var(--radius, 8px);
+    text-align: center;
+}
+
+.benevole-date strong {
+    font-size: 27px;
+}
+
+.benevole-date span {
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* INFORMATIONS ACTIVITÉ */
+
+.benevole-ligne-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.benevole-ligne-info h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.benevole-ligne-info p {
+    margin: 0;
+    color: var(--c-gris);
+    font-size: 14px;
+}
+
+/* AUCUNE ACTIVITÉ */
+
+.benevole-vide {
+    padding: 28px 18px;
+    text-align: center;
+    color: var(--c-gris);
+    background: var(--blanc, #FFFFFF);
+    border: 1px solid var(--c-bordure);
+    border-radius: var(--radius-carte, 16px);
+    box-shadow: var(--ombre);
+}
+
+/* ACCESSIBILITÉ */
+
+.benevole-apercu a:focus-visible {
+    outline: 2px solid var(--c-rouge);
+    outline-offset: 3px;
+}
+
 /* ==========================
    Responsive
    ========================== */
