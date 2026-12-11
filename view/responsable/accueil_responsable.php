@@ -7,6 +7,42 @@ if (!defined('ROOT') || ($_SESSION['user']['id_role'] ?? 0) != 2) {
 
 $prenom = $_SESSION['user']['prenom'];
 
+/* ==========================
+   COMPTEURS DES INSCRIPTIONS
+========================== */
+
+$req_compteurs = $bdd->prepare("
+    SELECT
+        COALESCE(SUM(
+            CASE
+                WHEN i.statut = 'accepte' THEN 1
+                ELSE 0
+            END
+        ), 0) AS confirmee,
+
+        COALESCE(SUM(
+            CASE
+                WHEN i.statut = 'en_attente' THEN 1
+                ELSE 0
+            END
+        ), 0) AS en_attente
+
+    FROM inscription i
+
+    INNER JOIN activite a
+        ON a.id = i.id_activite
+
+    WHERE TIMESTAMP(
+        a.date_activite,
+        a.heure_fin
+    ) >= NOW()
+");
+
+$req_compteurs->execute();
+
+$compteurs = $req_compteurs->fetch(PDO::FETCH_ASSOC);
+
+
         $req = $bdd->prepare("
             SELECT a.titre,
                 a.date_activite,
