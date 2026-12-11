@@ -21,6 +21,9 @@ CREATE TABLE utilisateur (
     prenom VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
     mdp VARCHAR(255) NOT NULL,
+    reset_token_hash CHAR(64) NULL UNIQUE,
+    reset_expire DATETIME NULL,
+    reset_demande DATETIME NULL,
     tel VARCHAR(255) NOT NULL,
     date_naissance DATE NOT NULL,
     date_inscription TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -45,6 +48,7 @@ CREATE TABLE lieu (
     code_postal VARCHAR(5) NOT NULL
 );
 
+
 CREATE TABLE activite (
     id INT AUTO_INCREMENT PRIMARY KEY,
     titre VARCHAR(255) NOT NULL,
@@ -64,7 +68,7 @@ CREATE TABLE activite (
 
 CREATE TABLE inscription (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    statut VARCHAR(255) NOT NULL,
+    statut VARCHAR(255) NOT NULL DEFAULT 'en_attente',
     date_inscription TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     id_utilisateur INT NOT NULL,
     id_activite INT NOT NULL,
@@ -73,9 +77,6 @@ CREATE TABLE inscription (
     FOREIGN KEY (id_activite) REFERENCES activite(id),
 
     UNIQUE (id_utilisateur, id_activite)
-    
-    ALTER TABLE inscription
-    MODIFY statut VARCHAR(255) NOT NULL DEFAULT 'en_attente';
 );
 
 
@@ -101,4 +102,3 @@ CREATE TABLE bilan (
 
     FOREIGN KEY (id_activite) REFERENCES activite(id)
 );
-

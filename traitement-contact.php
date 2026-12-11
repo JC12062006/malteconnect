@@ -1,11 +1,8 @@
 <?php
 
-use PHPMailer\PHPMailer\PHPMailer;
-
 session_start();
 
-// Chargement des bibliothèques Composer
-require_once __DIR__ . '/vendor/autoload.php';
+define('ROOT', __DIR__ . '/');
 
 // Vérification de la méthode d'envoi
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -24,13 +21,20 @@ if (
     exit('Requête invalide.');
 }
 
+// Récupération sécurisée des champs
+function champContact($nom) {
+    return isset($_POST[$nom]) && is_string($_POST[$nom])
+        ? trim($_POST[$nom])
+        : '';
+}
+
 // Récupération des informations du formulaire
-$prenom = trim($_POST['prenom'] ?? '');
-$nom = trim($_POST['nom'] ?? '');
-$email = trim($_POST['email'] ?? '');
-$telephone = trim($_POST['telephone'] ?? '');
-$sujet = trim($_POST['sujet'] ?? '');
-$message = trim($_POST['message'] ?? '');
+$prenom = champContact('prenom');
+$nom = champContact('nom');
+$email = champContact('email');
+$telephone = champContact('telephone');
+$sujet = champContact('sujet');
+$message = champContact('message');
 
 // Vérification des champs obligatoires
 if (
@@ -56,54 +60,29 @@ if (
 
 try {
 
-    // Chargement de la configuration confidentielle
-    $dotenv = Dotenv\Dotenv::createImmutable(
-        dirname($_SERVER['DOCUMENT_ROOT']) . '/malteconnect-config'
-    );
+    // Chargement de la configuration mail commune
+    require_once ROOT . 'includes/mail.php';
 
+    // Création de l'objet PHPMailer
+    $mail = creerMail();
 
-    $dotenv->load();
+    // Vérification du destinataire
+    if (!filter_var(
+        $_ENV['SMTP_TO'] ?? '',
+        FILTER_VALIDATE_EMAIL
+    )) {
+        throw new RuntimeException(
+            'Le paramètre SMTP_TO est manquant ou invalide.'
+        );
+    }
 
-    // Vérification des paramètres SMTP
-    $dotenv->required([
-        'SMTP_HOST',
-        'SMTP_PORT',
-        'SMTP_USERNAME',
-        'SMTP_PASSWORD',
-        'SMTP_FROM',
-        'SMTP_FROM_NAME',
-        'SMTP_TO'
-    ])->notEmpty();
-
-    // Configuration de PHPMailer
-    $mail = new PHPMailer(true);
-
-    $mail->isSMTP();
-    $mail->Host = $_ENV['SMTP_HOST'];
-    $mail->SMTPAuth = true;
-    $mail->Username = $_ENV['SMTP_USERNAME'];
-    $mail->Password = $_ENV['SMTP_PASSWORD'];
-    $mail->Port = (int) $_ENV['SMTP_PORT'];
-
-    $mail->SMTPSecure = $mail->Port === 465
-        ? PHPMailer::ENCRYPTION_SMTPS
-        : PHPMailer::ENCRYPTION_STARTTLS;
-
-    $mail->CharSet = 'UTF-8';
-
-    // Expéditeur et destinataire
-    $mail->setFrom(
-        $_ENV['SMTP_FROM'],
-        $_ENV['SMTP_FROM_NAME']
-    );
-
+    // Destinataire du formulaire de contact
     $mail->addAddress($_ENV['SMTP_TO']);
 
+    // Adresse de réponse
     $mail->addReplyTo($email, $prenom . ' ' . $nom);
 
     // Contenu du mail
-    $mail->isHTML(false);
-
     $mail->Subject = 'Malte Connect - ' . $sujet;
 
     $mail->Body =

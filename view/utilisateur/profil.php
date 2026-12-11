@@ -216,7 +216,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             prenom = :prenom,
                             email = :email,
                             tel = :tel,
-                            date_naissance = :date_naissance
+                            date_naissance = :date_naissance,
+                            reset_token_hash = NULL, reset_expire = NULL
                         WHERE id = :id
                     ");
 
@@ -366,13 +367,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $message = "Le mot de passe actuel est incorrect.";
             $type_message = "erreur";
 
-        } elseif (
-            strlen($nouveau_mdp) < 12 ||
-            strlen($nouveau_mdp) > 72 ||
-            strpos($nouveau_mdp, "\0") !== false
-        ) {
+        } elseif (!motDePasseValide($nouveau_mdp)) {
 
-            $message = "Le nouveau mot de passe doit contenir entre 12 et 72 octets, sans caractère nul.";
+            $message = aideMotDePasse();
             $type_message = "erreur";
 
         } elseif ($nouveau_mdp !== $confirmation_mdp) {
@@ -391,7 +388,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Mise à jour dans la BDD
             $req = $bdd->prepare("
                 UPDATE utilisateur
-                SET mdp = :mdp
+                SET mdp = :mdp, reset_token_hash = NULL, reset_expire = NULL
                 WHERE id = :id
             ");
 
@@ -400,6 +397,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'id' => $id_utilisateur
             ]);
 
+            $_SESSION['user']['empreinte_mdp'] = hash('sha256', $mdp_hash);
             session_regenerate_id(true);
 
             $_SESSION['message_profil'] =
@@ -792,10 +790,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                id="nouveau_mdp"
                                name="nouveau_mdp"
                                autocomplete="new-password"
-                               minlength="12"
+                               minlength="8"
                                maxlength="72"
-                               placeholder="12 caractères minimum"
+                               aria-describedby="regles-mdp-profil"
+                               placeholder="8 caractères minimum"
                                required>
+                        <p id="regles-mdp-profil" class="regles-mdp"><?= afficherProfil(aideMotDePasse()) ?></p>
 
                     </div>
 
@@ -809,7 +809,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                id="confirmation_mdp"
                                name="confirmation_mdp"
                                autocomplete="new-password"
-                               minlength="12"
+                               minlength="8"
                                maxlength="72"
                                placeholder="Confirmer le mot de passe"
                                required>

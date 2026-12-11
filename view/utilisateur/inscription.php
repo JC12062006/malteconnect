@@ -4,63 +4,73 @@ $message = "";
 
 if (isset($_POST['valider']) && empty($_SESSION['user'])) {
 
-    $id_etablissement = null;
-
-    if (isset($_POST['lyceen']) && !empty($_POST['lycee']) && !empty($_POST['ville'])) {
-
-        $infos = [
-            ':nom' => $_POST['lycee'],
-            ':ville' => $_POST['ville']
-        ];
-
-        // Le lycée existe déjà ?
-        $req = $bdd->prepare("
-            SELECT id FROM etablissement
-            WHERE nom = :nom AND ville = :ville
-        ");
-        $req->execute($infos);
-        $id_etablissement = $req->fetchColumn();
-
-        // Sinon on le crée
-        if (!$id_etablissement) {
-            $req = $bdd->prepare("
-                INSERT INTO etablissement (nom, ville)
-                VALUES (:nom, :ville)
-            ");
-            $req->execute($infos);
-            $id_etablissement = $bdd->lastInsertId();
-        }
+    if (!is_string($_POST['csrf'] ?? null) ||
+        !hash_equals($_SESSION['csrf_formulaire'], $_POST['csrf'])) {
+        http_response_code(403);
+        exit('Requête invalide.');
     }
 
-    // Email déjà utilisé ?
-    $req = $bdd->prepare("SELECT id FROM utilisateur WHERE email = :email");
-    $req->execute([':email' => $_POST['email']]);
-
-    if ($req->fetchColumn()) {
-
-        $message = "Cet email est déjà utilisé.";
-
+    if (!motDePasseValide($_POST['mdp'] ?? null)) {
+        $message = aideMotDePasse();
     } else {
+        $id_etablissement = null;
 
-        $req = $bdd->prepare("
-            INSERT INTO utilisateur
-            (nom, prenom, email, mdp, tel, date_naissance, id_etablissement, id_role)
-            VALUES
-            (:nom, :prenom, :email, :mdp, :tel, :date_naissance, :id_etablissement, :id_role)
-        ");
+        if (isset($_POST['lyceen']) && !empty($_POST['lycee']) && !empty($_POST['ville'])) {
 
-        $req->execute([
-            ':nom' => $_POST['nom'],
-            ':prenom' => $_POST['prenom'],
-            ':email' => $_POST['email'],
-            ':mdp' => password_hash($_POST['mdp'], PASSWORD_DEFAULT),
-            ':tel' => $_POST['tel'],
-            ':date_naissance' => $_POST['date_naissance'],
-            ':id_etablissement' => $id_etablissement,
-            ':id_role' => 1
-        ]);
+            $infos = [
+                ':nom' => $_POST['lycee'],
+                ':ville' => $_POST['ville']
+            ];
 
-        $message = "Compte créé avec succès.";
+            // Le lycée existe déjà ?
+            $req = $bdd->prepare("
+                SELECT id FROM etablissement
+                WHERE nom = :nom AND ville = :ville
+            ");
+            $req->execute($infos);
+            $id_etablissement = $req->fetchColumn();
+
+            // Sinon on le crée
+            if (!$id_etablissement) {
+                $req = $bdd->prepare("
+                    INSERT INTO etablissement (nom, ville)
+                    VALUES (:nom, :ville)
+                ");
+                $req->execute($infos);
+                $id_etablissement = $bdd->lastInsertId();
+            }
+        }
+
+        // Email déjà utilisé ?
+        $req = $bdd->prepare("SELECT id FROM utilisateur WHERE email = :email");
+        $req->execute([':email' => $_POST['email']]);
+
+        if ($req->fetchColumn()) {
+
+            $message = "Cet email est déjà utilisé.";
+
+        } else {
+
+            $req = $bdd->prepare("
+                INSERT INTO utilisateur
+                (nom, prenom, email, mdp, tel, date_naissance, id_etablissement, id_role)
+                VALUES
+                (:nom, :prenom, :email, :mdp, :tel, :date_naissance, :id_etablissement, :id_role)
+            ");
+
+            $req->execute([
+                ':nom' => $_POST['nom'],
+                ':prenom' => $_POST['prenom'],
+                ':email' => $_POST['email'],
+                ':mdp' => password_hash($_POST['mdp'], PASSWORD_DEFAULT),
+                ':tel' => $_POST['tel'],
+                ':date_naissance' => $_POST['date_naissance'],
+                ':id_etablissement' => $id_etablissement,
+                ':id_role' => 1
+            ]);
+
+            $message = "Compte créé avec succès.";
+        }
     }
 }
 ?>
@@ -84,6 +94,9 @@ if (isset($_POST['valider']) && empty($_SESSION['user'])) {
 
                 <form method="POST" action="" class="formulaire">
 
+                    <input type="hidden" name="csrf"
+                           value="<?= htmlspecialchars($_SESSION['csrf_formulaire']) ?>">
+
                     <label for="nom">Nom</label>
                     <input type="text" id="nom" name="nom" required>
 
@@ -94,7 +107,10 @@ if (isset($_POST['valider']) && empty($_SESSION['user'])) {
                     <input type="email" id="email" name="email" required>
 
                     <label for="mdp">Créer un mot de passe</label>
-                    <input type="password" id="mdp" name="mdp" required>
+                    <input type="password" id="mdp" name="mdp"
+                           minlength="8" maxlength="72" autocomplete="new-password"
+                           aria-describedby="regles-mdp" required>
+                    <p id="regles-mdp" class="regles-mdp"><?= htmlspecialchars(aideMotDePasse()) ?></p>
 
                     <label for="tel">Téléphone</label>
                     <input type="tel" id="tel" name="tel" required>
@@ -150,4 +166,3 @@ if (isset($_POST['valider']) && empty($_SESSION['user'])) {
 </main>
 
 
-<script src="js/script.js"></script>

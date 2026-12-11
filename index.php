@@ -12,6 +12,7 @@ session_start();
 define('ROOT', __DIR__ . '/');
 
 require_once ROOT . 'bdd/bdd.php';
+require_once ROOT . 'includes/fonctions_mdp.php';
 
 // Récupération de la page demandée
 $page = isset($_GET['page']) && is_string($_GET['page'])
@@ -49,6 +50,54 @@ if ($page == 'deconnexion') {
 // Jeton de sécurité des formulaires
 if (empty($_SESSION['csrf_formulaire'])) {
     $_SESSION['csrf_formulaire'] = bin2hex(random_bytes(32));
+}
+
+// ==========================
+// Vérification de la session
+// ==========================
+
+if (!empty($_SESSION['user'])) {
+
+    $req = $bdd->prepare("
+        SELECT mdp
+        FROM utilisateur
+        WHERE id = :id
+    ");
+
+    $req->execute([
+        'id' => $_SESSION['user']['id']
+    ]);
+
+    $hashActuel = $req->fetchColumn();
+
+    // Vérification du compte et du mot de passe
+    if (
+        !$hashActuel ||
+        !hash_equals(
+            hash('sha256', $hashActuel),
+            $_SESSION['user']['empreinte_mdp'] ?? ''
+        )
+    ) {
+
+        $_SESSION = [];
+        session_destroy();
+
+        header("Location: index.php?page=connexion");
+        exit;
+    }
+}
+
+// ==========================
+// Protection de la réinitialisation
+// ==========================
+
+if (in_array($page, [
+    'mot_de_passe_oublie',
+    'reinitialiser_mdp'
+], true)) {
+
+    header('Cache-Control: no-store');
+    header('Referrer-Policy: no-referrer');
 }
 
 // Chargement du header
@@ -99,10 +148,17 @@ switch($page) {
         require_once("view/utilisateur/inscription.php");
         break;
 
+    case 'mot_de_passe_oublie':
+        require_once("view/utilisateur/mot_de_passe_oublie.php");
+        break;
+
+    case 'reinitialiser_mdp':
+        require_once("view/utilisateur/reinitialiser_mdp.php");
+        break;
+
     case 'profil':
         require_once("view/utilisateur/profil.php");
         break;
-
 
     // ==========================
     // Bénévole
@@ -147,7 +203,7 @@ switch($page) {
     case 'gestionutilisateurs':
         require_once("view/administrateur/utilisateurs.php");
         break;
-        
+
     // ==========================
     // Pages du footer
     // ==========================
@@ -187,9 +243,7 @@ switch($page) {
     default:
         header("Location: index.php?page=accueil");
         exit;
-
 }
-
 
 require_once("view/commun/footer.php");
 

@@ -32,11 +32,14 @@
 
         <link rel="stylesheet" href="css/accueil_connecte.css">
 
-        <?php if ($_SESSION['user']['id_role'] == 1) { ?>
+    <?php if (
+        $_SESSION['user']['id_role'] == 1 ||
+        $_SESSION['user']['id_role'] == 2
+    ) { ?>
 
-            <link rel="stylesheet" href="css/benevole.css">
+        <link rel="stylesheet" href="css/benevole.css">
 
-        <?php } ?>
+    <?php } ?>
 
     <?php } ?>
 
@@ -44,7 +47,11 @@
      UTILISATEUR
      ========================== -->
 
-<?php } elseif ($page == 'connexion') { ?>
+<?php } elseif (
+    $page == 'connexion' ||
+    $page == 'mot_de_passe_oublie' ||
+    $page == 'reinitialiser_mdp'
+) { ?>
 
     <link rel="stylesheet" href="css/connexion.css">
 

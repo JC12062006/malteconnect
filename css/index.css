@@ -274,3 +274,60 @@ img {
         width: 92%;
     }
 }
+
+/* ==========================
+   AFFICHAGE DU MOT DE PASSE
+   ========================== */
+
+.connexion-formulaire .formulaire .afficher-mdp,
+.inscription-formulaire .formulaire .afficher-mdp,
+.formulaire .afficher-mdp,
+.profil-champ .afficher-mdp {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    margin: 0 0 14px;
+    background-color: var(--gris-clair);
+    border: 1px solid #888;
+    border-radius: var(--radius);
+    color: var(--gris-fonce);
+    font-size: 16px;
+    font-weight: var(--gras);
+    cursor: pointer;
+}
+
+.connexion-formulaire .formulaire .afficher-mdp input[type="checkbox"],
+.inscription-formulaire .formulaire .afficher-mdp input[type="checkbox"],
+.formulaire .afficher-mdp input[type="checkbox"],
+.profil-champ .afficher-mdp input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--rouge-fonce);
+    cursor: pointer;
+}
+
+.afficher-mdp input:focus-visible {
+    outline: 2px solid var(--rouge-fonce);
+    outline-offset: 3px;
+}
+
+.regles-mdp {
+    color: var(--gris-fonce);
+    font-size: 16px;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.lien-mdp-oublie a {
+    display: inline-block;
+    color: var(--rouge-fonce);
+    font-size: 16px;
+    font-weight: var(--gras);
+    text-decoration: underline;
+    padding: 10px 0;
+}

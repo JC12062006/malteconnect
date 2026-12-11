@@ -43,3 +43,8 @@ VALUES
     NULL,
     3
 );
+
+ALTER TABLE utilisateur
+    ADD COLUMN reset_token_hash CHAR(64) NULL UNIQUE,
+    ADD COLUMN reset_expire DATETIME NULL,
+    ADD COLUMN reset_demande DATETIME NULL;

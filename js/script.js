@@ -100,3 +100,52 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 });
+
+// ==========================
+// AFFICHER / MASQUER
+// LES MOTS DE PASSE
+// ==========================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    document.querySelectorAll('input[type="password"]').forEach((champ) => {
+
+        if (!champ.id) return;
+
+        const label = document.createElement("label");
+        label.className = "afficher-mdp";
+
+        const caseAfficher = document.createElement("input");
+
+        caseAfficher.type = "checkbox";
+        caseAfficher.setAttribute("aria-controls", champ.id);
+
+        const texte = document.createElement("span");
+        texte.textContent = "Afficher le mot de passe";
+
+        const titre = document.querySelector(
+            'label[for="' + champ.id + '"]'
+        );
+
+        if (titre && champ.id !== "mdp") {
+            caseAfficher.setAttribute(
+                "aria-label",
+                "Afficher le mot de passe — " + titre.textContent.trim()
+            );
+        }
+
+        label.append(caseAfficher, texte);
+
+        champ.after(label);
+
+        caseAfficher.addEventListener("change", () => {
+
+            champ.type = caseAfficher.checked
+                ? "text"
+                : "password";
+
+        });
+
+    });
+
+});
