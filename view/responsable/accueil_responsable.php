@@ -28,6 +28,146 @@ $prenom = $_SESSION['user']['prenom'];
 
         </div>
 
+               <!-- ==========================
+            MINI-PLANNING
+            ========================== -->
+
+        <section class="benevole-apercu">
+
+            <!-- Compteurs -->
+
+            <div class="benevole-indicateurs">
+
+                <a href="index.php?page=mesinscriptions"
+                class="benevole-indicateur">
+
+                    <strong>
+
+                        <?= (int) ($compteurs['confirmee'] ?? 0) ?>
+
+                    </strong>
+
+                    <span>
+                        Participations confirmées à venir
+                    </span>
+
+                </a>
+
+                <a href="index.php?page=mesinscriptions"
+                class="benevole-indicateur">
+
+                    <strong>
+
+                        <?= (int) ($compteurs['en_attente'] ?? 0) ?>
+
+                    </strong>
+
+                    <span>
+                        Demandes en attente
+                    </span>
+
+                </a>
+
+            </div>
+
+            <!-- Titre du planning -->
+
+            <div class="benevole-section-titre">
+
+                <h2>Prochaines activités</h2>
+
+                <a class="benevole-lien"
+                href="index.php?page=listeactivite">
+
+                    Tout le planning &rarr;
+
+                </a>
+
+            </div>
+
+            <!-- Liste des trois prochaines activités -->
+
+            <div class="benevole-liste">
+
+                <?php foreach ($prochaines_activites as $a) { ?>
+
+                    <article class="benevole-ligne">
+
+                        <div class="benevole-date">
+
+                            <strong>
+
+                                <?= date(
+                                    'd',
+                                    strtotime($a['date_activite'])
+                                ) ?>
+
+                            </strong>
+
+                            <span>
+
+                                <?= date(
+                                    'm/Y',
+                                    strtotime($a['date_activite'])
+                                ) ?>
+
+                            </span>
+
+                        </div>
+
+                        <div class="benevole-ligne-info">
+
+                            <h3>
+
+                                <?= htmlspecialchars($a['titre']) ?>
+
+                            </h3>
+
+                            <p>
+
+                                <?= htmlspecialchars(
+                                    substr($a['heure_debut'], 0, 5)
+                                ) ?>
+
+                                –
+
+                                <?= htmlspecialchars(
+                                    substr($a['heure_fin'], 0, 5)
+                                ) ?>
+
+                                ·
+
+                                <?= htmlspecialchars($a['ville']) ?>
+
+                            </p>
+
+                        </div>
+
+                        <a class="benevole-lien"
+                        href="index.php?page=listeactivite">
+
+                            Voir le planning &rarr;
+
+                        </a>
+
+                    </article>
+
+                <?php } ?>
+
+                <?php if (empty($prochaines_activites)) { ?>
+
+                    <div class="benevole-vide">
+
+                        Aucune activité à venir pour le moment.
+
+                    </div>
+
+                <?php } ?>
+
+            </div>
+
+        </section>
+
         <h2>Mes fonctionnalités</h2>
 
         <div class="fonctionnalites">
