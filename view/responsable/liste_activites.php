@@ -87,8 +87,6 @@ $h = function ($texte) {
 
         <div class="planning-entete">
 
-
-
             <h1>Les activités solidaires</h1>
 
             <p>
@@ -99,24 +97,25 @@ $h = function ($texte) {
         </div>
 
         <form method="get" action="index.php" class="filtre-theme">
-    <input type="hidden" name="page" value="planning">
+            <input type="hidden" name="page" value="planning">
 
-    <div>
-        <label for="type">Thème</label>
-        <select name="type" id="type">
-            <option value="0">Tous les thèmes</option>
-            <?php foreach ($types as $t) { ?>
-                <option value="<?= (int) $t['id'] ?>"
-                    <?= $type === (int) $t['id'] ? 'selected' : '' ?>>
-                    <?= $h($t['libelle']) ?>
-                </option>
-            <?php } ?>
-        </select>
-    </div>
+            <div>
+                <label for="type">Thème</label>
+                <select name="type" id="type">
+                    <option value="0">Tous les thèmes</option>
 
-    <button type="submit">Filtrer</button>
-    <a href="index.php?page=planning">Réinitialiser</a>
-</form>
+                    <?php foreach ($types as $t) { ?>
+                        <option value="<?= (int) $t['id'] ?>"
+                            <?= $type === (int) $t['id'] ? 'selected' : '' ?>>
+                            <?= $h($t['libelle']) ?>
+                        </option>
+                    <?php } ?>
+                </select>
+            </div>
+
+            <button type="submit">Filtrer</button>
+            <a href="index.php?page=planning">Réinitialiser</a>
+        </form>
 
         <!-- TITRE DU PLANNING -->
 
@@ -134,9 +133,17 @@ $h = function ($texte) {
 
         <div class="planning-grille">
 
-            <?php foreach ($activites as $a) { ?>
+            <?php foreach ($activites as $a) {
+                $cat = mb_strtolower((string) ($a['categorie'] ?? ''), 'UTF-8');
+                $cat = str_replace(
+                    ['à', 'â', 'ä', 'é', 'è', 'ê', 'ë', 'î', 'ï', 'ô', 'ö', 'ù', 'û', 'ü', 'ç'],
+                    ['a', 'a', 'a', 'e', 'e', 'e', 'e', 'i', 'i', 'o', 'o', 'u', 'u', 'u', 'c'],
+                    $cat
+                );
+                $slugCategorie = preg_replace('/[^a-z0-9]+/', '-', trim($cat));
+            ?>
 
-                <article class="planning-carte">
+                <article class="planning-carte" data-categorie="<?= $h($slugCategorie) ?>">
 
                     <!-- DATE ET CATÉGORIE -->
 
@@ -201,17 +208,17 @@ $h = function ($texte) {
                     </dl>
 
                     <?php if ($estAdmin) { ?>
-    <form method="post" action=""
-          onsubmit="return confirm('Supprimer cette activité ?');">
+                        <form method="post" action=""
+                              onsubmit="return confirm('Supprimer cette activité ?');">
 
-        <input type="hidden" name="csrf" value="<?= $h($_SESSION['csrf']) ?>">
-        <input type="hidden" name="supprimer_id" value="<?= (int) $a['id'] ?>">
+                            <input type="hidden" name="csrf" value="<?= $h($_SESSION['csrf']) ?>">
+                            <input type="hidden" name="supprimer_id" value="<?= (int) $a['id'] ?>">
 
-        <button type="submit" class="btn-supprimer">
-            Supprimer l'activité
-        </button>
-    </form>
-<?php } ?>
+                            <button type="submit" class="btn-supprimer">
+                                Supprimer l'activité
+                            </button>
+                        </form>
+                    <?php } ?>
 
                 </article>
 

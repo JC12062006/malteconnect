@@ -244,6 +244,28 @@
 }
 
 
+/* ==========================
+   COULEURS PAR CATÉGORIE (ÉTIQUETTE)
+   ========================== */
+
+/* Maraude -> Bleu */
+.planning-carte[data-categorie*="maraude"] .planning-etiquette {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+/* Petit déjeuner -> Vert foncé */
+.planning-carte[data-categorie*="petit-dejeuner"] .planning-etiquette{
+    background: #e4fcdc;
+    color: #445050;
+}
+
+/* Collecte -> Violet */
+.planning-carte[data-categorie*="collecte"] .planning-etiquette {
+    background: #f3e8ff;
+    color: #6b21a8;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 600px) {

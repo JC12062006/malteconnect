@@ -27,8 +27,16 @@ $historique = $bdd->query("
         <p>Aucune activité clôturée pour le moment.</p>
     <?php } ?>
 
-    <?php foreach ($historique as $a) { ?>
-        <article class="activite">
+    <?php foreach ($historique as $a) {
+        $cat = mb_strtolower((string) ($a['type'] ?? ''), 'UTF-8');
+        $cat = str_replace(
+            ['à', 'â', 'ä', 'é', 'è', 'ê', 'ë', 'î', 'ï', 'ô', 'ö', 'ù', 'û', 'ü', 'ç'],
+            ['a', 'a', 'a', 'e', 'e', 'e', 'e', 'i', 'i', 'o', 'o', 'u', 'u', 'u', 'c'],
+            $cat
+        );
+        $slugCategorie = preg_replace('/[^a-z0-9]+/', '-', trim($cat));
+    ?>
+        <article class="activite" data-categorie="<?= htmlspecialchars($slugCategorie, ENT_QUOTES, 'UTF-8') ?>">
             <h3><?= htmlspecialchars($a['titre']) ?></h3>
             <p><strong><?= htmlspecialchars($a['type']) ?></strong></p>
             <p><?= htmlspecialchars($a['descriptions']) ?></p>
