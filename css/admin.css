@@ -562,7 +562,7 @@
 .admin-page table {
     border-collapse: collapse;
     width: 100%;
-    min-width: 1080px;
+    min-width: 850px;
 }
 
 .admin-page th {
@@ -570,15 +570,15 @@
     color: var(--gris-fonce);
     font-size: 13px;
     font-weight: var(--gras);
-    white-space: nowrap;
-    padding: 16px 14px;
+    white-space: normal;
+    padding: 14px 12px;
     text-align: left;
     border-bottom: 2px solid var(--bordure);
 }
 
 .admin-page td {
-    padding: 18px 14px;
-    font-size: 14px;
+    padding: 14px 12px;
+    font-size: 13px;
     color: var(--gris-fonce);
     vertical-align: middle;
     border-bottom: 1px solid var(--bordure);
@@ -596,15 +596,17 @@
     background: #fff5f6;
 }
 
+/* Identité de l'utilisateur */
+
 .admin-page .admin-identite {
-    min-width: 185px;
+    min-width: 150px;
 }
 
 .admin-page .admin-identite strong {
     display: block;
     color: var(--gris-fonce);
     font-size: 14px;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
     overflow-wrap: anywhere;
 }
 
@@ -613,6 +615,13 @@
     color: var(--gris);
     font-size: 12px;
     overflow-wrap: anywhere;
+}
+
+/* Nombre d'inscriptions */
+
+.admin-page .admin-nb-inscriptions {
+    text-align: center;
+    font-weight: var(--gras);
 }
 
 
@@ -674,24 +683,33 @@
    15. MODIFICATION DES ROLES
    ======================================== */
 
+.admin-page .admin-gestion-role {
+    min-width: 155px;
+}
+
+.admin-page .admin-gestion-role .admin-role {
+    margin-bottom: 8px;
+}
+
 .admin-page .admin-form-role {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin: 0;
 }
 
 .admin-page .admin-form-role select {
-    width: auto;
-    max-width: 155px;
-    min-height: 38px;
-    font-size: 13px;
-    padding: 8px 10px;
+    width: 115px;
+    min-width: 0;
+    min-height: 34px;
+    font-size: 12px;
+    padding: 6px 8px;
 }
 
 .admin-page .admin-form-role .bouton {
+    min-height: 34px;
     font-size: 12px;
-    padding: 10px 14px;
+    padding: 7px 12px;
     white-space: nowrap;
 }
 
@@ -708,7 +726,7 @@
     color: var(--rouge-fonce);
     border: 1px solid var(--rouge);
     border-radius: var(--radius);
-    padding: 9px 13px;
+    padding: 8px 12px;
     font-family: inherit;
     font-size: 12px;
     font-weight: var(--gras);
@@ -727,6 +745,7 @@
     color: var(--gris);
     font-size: 12px;
     font-style: italic;
+    line-height: 1.5;
 }
 
 
@@ -916,4 +935,66 @@
     .admin-dashboard .dashboard-raccourci:hover {
         transform: none;
     }
+}
+
+/* ========================================
+   21. STATUT D'ACTIVITE DES COMPTES
+   ======================================== */
+
+.admin-page .admin-activite-compte {
+    min-width: 125px;
+}
+
+.admin-page .admin-statut-compte {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: var(--radius-bouton);
+    font-size: 12px;
+    font-weight: var(--gras);
+    white-space: nowrap;
+}
+
+/* Dernière connexion */
+
+.admin-page .admin-derniere-connexion {
+    display: block;
+    color: var(--gris);
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+/* Actif */
+
+.admin-page .statut-actif {
+    background: var(--confirmation);
+    color: #28613d;
+}
+
+/* Peu actif */
+
+.admin-page .statut-peu-actif {
+    background: var(--attente);
+    color: #805000;
+}
+
+/* Inactif */
+
+.admin-page .statut-inactif {
+    background: #fde9ec;
+    color: var(--rouge-fonce);
+}
+
+/* Compte à examiner */
+
+.admin-page .statut-a-examiner {
+    background: var(--rouge-fonce);
+    color: var(--blanc);
+}
+
+/* Connexion non enregistrée */
+
+.admin-page .statut-inconnu {
+    background: var(--gris-clair);
+    color: var(--gris);
 }
