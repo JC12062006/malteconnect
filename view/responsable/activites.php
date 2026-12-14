@@ -103,16 +103,20 @@ $types = $bdd->query("SELECT id, libelle FROM type_activite ORDER BY libelle")->
 
     <h2>Créer une activité</h2>
 
-    <form method="POST" action="" class="formulaire formulaire-2col">
-        <!-- COLONNE GAUCHE -->
-        <div class="colonne">
+    <form method="POST" action="" class="formulaire-lignes">
+
+        <div class="champ">
             <label for="titre">Titre</label>
             <input type="text" id="titre" name="titre"
                    value="<?= htmlspecialchars($_POST['titre'] ?? '') ?>" required>
+        </div>
 
+        <div class="champ">
             <label for="descriptions">Description</label>
             <textarea id="descriptions" name="descriptions" maxlength="255" required><?= htmlspecialchars($_POST['descriptions'] ?? '') ?></textarea>
+        </div>
 
+        <div class="champ">
             <label for="id_type_activite">Type d'activité</label>
             <select id="id_type_activite" name="id_type_activite" required>
                 <option value="">-- Choisir un type --</option>
@@ -122,51 +126,57 @@ $types = $bdd->query("SELECT id, libelle FROM type_activite ORDER BY libelle")->
                     </option>
                 <?php } ?>
             </select>
+        </div>
 
+        <div class="champ">
             <label for="nb_place">Nombre de places</label>
             <input type="number" id="nb_place" name="nb_place" min="1"
                    value="<?= htmlspecialchars($_POST['nb_place'] ?? '') ?>" required>
         </div>
 
-        <!-- COLONNE DROITE -->
-        <div class="colonne">
+        <div class="champ">
             <label for="date_activite">Date</label>
             <input type="date" id="date_activite" name="date_activite"
                    value="<?= htmlspecialchars($_POST['date_activite'] ?? '') ?>" required>
+        </div>
 
+        <div class="champ">
+            <label for="heure_debut">Horaires</label>
             <div class="ligne">
                 <div>
-                    <label for="heure_debut">Heure de début</label>
+                    <span class="sous-label">Début</span>
                     <input type="time" id="heure_debut" name="heure_debut"
                            value="<?= htmlspecialchars($_POST['heure_debut'] ?? '') ?>" required>
                 </div>
                 <div>
-                    <label for="heure_fin">Heure de fin</label>
-                    <input type="time" id="heure_fin" name="heure_fin"
+                    <span class="sous-label">Fin</span>
+                    <input type="time" id="heure_fin" name="heure_fin" aria-label="Heure de fin"
                            value="<?= htmlspecialchars($_POST['heure_fin'] ?? '') ?>" required>
-                </div>
-            </div>
-
-            <label for="adresse">Adresse</label>
-            <input type="text" id="adresse" name="adresse"
-                   value="<?= htmlspecialchars($_POST['adresse'] ?? '') ?>" required>
-
-            <div class="ligne">
-                <div>
-                    <label for="code_postal">Code postal</label>
-                    <input type="text" id="code_postal" name="code_postal" maxlength="5" pattern="[0-9]{5}"
-                           value="<?= htmlspecialchars($_POST['code_postal'] ?? '') ?>" required>
-                </div>
-                <div>
-                    <label for="ville">Ville</label>
-                    <input type="text" id="ville" name="ville"
-                           value="<?= htmlspecialchars($_POST['ville'] ?? '') ?>" required>
                 </div>
             </div>
         </div>
 
-        <button type="submit" name="valider" class="bouton">
-            Créer l'activité
-        </button>
+        <div class="champ">
+            <label for="adresse">Adresse</label>
+            <input type="text" id="adresse" name="adresse"
+                   value="<?= htmlspecialchars($_POST['adresse'] ?? '') ?>" required>
+        </div>
+
+        <div class="champ">
+            <label for="code_postal">Code postal / Ville</label>
+            <div class="ligne">
+                <input type="text" id="code_postal" name="code_postal" maxlength="5" pattern="[0-9]{5}"
+                       placeholder="Code postal"
+                       value="<?= htmlspecialchars($_POST['code_postal'] ?? '') ?>" required>
+                <input type="text" id="ville" name="ville" aria-label="Ville" placeholder="Ville"
+                       value="<?= htmlspecialchars($_POST['ville'] ?? '') ?>" required>
+            </div>
+        </div>
+
+        <div class="champ champ-bouton">
+            <button type="submit" name="valider" class="bouton">
+                Créer l'activité
+            </button>
+        </div>
     </form>
 </main>

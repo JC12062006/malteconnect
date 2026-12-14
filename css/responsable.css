@@ -41,6 +41,100 @@ html {
 }
 
 /* ==========================
+   FORMULAIRE EN 2 COLONNES
+   (libellés à gauche, champs à droite)
+   ========================== */
+
+.gestion-page .formulaire-lignes {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius-carte);
+    box-shadow: var(--ombre);
+}
+
+.formulaire-lignes .champ {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    column-gap: 24px;
+    align-items: start;
+    margin-bottom: 18px;
+}
+
+.formulaire-lignes .champ > label {
+    margin: 0;
+    padding-top: 11px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.formulaire-lignes input,
+.formulaire-lignes select,
+.formulaire-lignes textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+}
+
+.formulaire-lignes textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Deux champs côte à côte */
+.formulaire-lignes .ligne {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.formulaire-lignes .sous-label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--gris);
+    font-size: 12px;
+}
+
+/* Bouton aligné avec les champs */
+.formulaire-lignes .champ-bouton {
+    margin: 8px 0 0;
+}
+
+.formulaire-lignes .champ-bouton button {
+    grid-column: 2;
+    justify-self: start;
+    display: inline-block;
+    width: auto;
+    margin: 0;
+}
+
+/* Téléphone : libellé au-dessus du champ */
+@media (max-width: 768px) {
+    .gestion-page .formulaire-lignes {
+        padding: 20px;
+    }
+
+    .formulaire-lignes .champ {
+        grid-template-columns: 1fr;
+    }
+
+    .formulaire-lignes .champ > label {
+        padding-top: 0;
+        margin-bottom: 6px;
+    }
+
+    .formulaire-lignes .champ-bouton button {
+        grid-column: 1;
+    }
+}
+
+/* ==========================
    Cartes d'activités
    ========================== */
 
