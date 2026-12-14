@@ -34,6 +34,7 @@ CREATE TABLE utilisateur (
     tel VARCHAR(255) NOT NULL,
     date_naissance DATE NOT NULL,
     date_inscription TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    derniere_connexion DATETIME NULL DEFAULT NULL,
     id_etablissement INT NULL,
     id_role INT NOT NULL,
 

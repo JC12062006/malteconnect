@@ -58,12 +58,54 @@ if (empty($_SESSION['csrf_formulaire'])) {
 
 if (!empty($_SESSION['user'])) {
 
+// ==========================
+// Vérification de la session
+// ==========================
+
+if (!empty($_SESSION['user'])) {
+
     $req = $bdd->prepare("
-        SELECT mdp
+        SELECT mdp, id_role
         FROM utilisateur
         WHERE id = :id
         AND email_verifie = TRUE
     ");
+
+    $req->execute([
+        'id' => $_SESSION['user']['id']
+    ]);
+
+    $utilisateurActuel = $req->fetch(PDO::FETCH_ASSOC);
+
+    // Vérification du compte et du mot de passe
+    if (
+        !$utilisateurActuel ||
+        !hash_equals(
+            hash('sha256', $utilisateurActuel['mdp']),
+            $_SESSION['user']['empreinte_mdp'] ?? ''
+        )
+    ) {
+
+        $_SESSION = [];
+        session_destroy();
+
+        header("Location: index.php?page=connexion");
+        exit;
+    }
+
+    // Vérification du changement de rôle
+    if (
+        (int) $utilisateurActuel['id_role'] !==
+        (int) $_SESSION['user']['id_role']
+    ) {
+
+        $_SESSION = [];
+        session_destroy();
+
+        header("Location: index.php?page=connexion");
+        exit;
+    }
+}
 
     $req->execute([
         'id' => $_SESSION['user']['id']

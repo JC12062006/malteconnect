@@ -1,18 +1,31 @@
 /* ==========================
-   Espace administrateur
+   ESPACE ADMINISTRATEUR
    ========================== */
+
 .admin-page {
     padding-top: 32px;
     padding-bottom: 48px;
 }
-.admin-page [hidden] { display: none !important; }
+
+.admin-page [hidden] {
+    display: none !important;
+}
+
 .admin-page .admin-retour {
     display: inline-block;
     color: var(--gris-fonce);
     font-weight: var(--gras);
     margin-bottom: 18px;
 }
-.admin-page .admin-retour:hover { color: var(--rouge); }
+
+.admin-page .admin-retour:hover {
+    color: var(--rouge);
+}
+
+/* ==========================
+   EN-TETE
+   ========================== */
+
 .admin-page .admin-entete {
     background: var(--gris-clair);
     border-left: 5px solid var(--rouge);
@@ -20,31 +33,65 @@
     padding: 28px;
     margin-bottom: 24px;
 }
+
 .admin-page .admin-sur-titre {
     color: var(--rouge-fonce);
     font-size: 13px;
     font-weight: var(--gras);
     letter-spacing: 1px;
 }
-.admin-page h1 { margin: 8px 0; }
-.admin-page .admin-entete p { margin: 0; color: var(--gris-fonce); }
+
+.admin-page h1 {
+    margin: 8px 0;
+}
+
+.admin-page .admin-entete p {
+    margin: 0;
+    color: var(--gris-fonce);
+}
+
+/* ==========================
+   STATISTIQUES UTILISATEURS
+   ========================== */
+
 .admin-page .admin-statistiques {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
     margin-bottom: 28px;
 }
+
 .admin-page .admin-stat {
     border: 1px solid var(--bordure);
     border-radius: var(--radius-carte);
     padding: 20px;
     background: var(--blanc);
     box-shadow: var(--ombre);
-    transition: transform var(--transition), border-color var(--transition);
+    transition: transform var(--transition),
+                border-color var(--transition);
 }
-.admin-page .admin-stat:hover { transform: translateY(-3px); border-color: var(--rouge); }
-.admin-page .admin-stat span { display: block; color: var(--gris); font-size: 14px; }
-.admin-page .admin-stat strong { display: block; font-size: 34px; color: var(--rouge); }
+
+.admin-page .admin-stat:hover {
+    transform: translateY(-3px);
+    border-color: var(--rouge);
+}
+
+.admin-page .admin-stat span {
+    display: block;
+    color: var(--gris);
+    font-size: 14px;
+}
+
+.admin-page .admin-stat strong {
+    display: block;
+    font-size: 34px;
+    color: var(--rouge);
+}
+
+/* ==========================
+   PANNEAU UTILISATEURS
+   ========================== */
+
 .admin-page .admin-panneau {
     border: 1px solid var(--bordure);
     border-radius: var(--radius-carte);
@@ -52,15 +99,36 @@
     padding: 24px;
     box-shadow: var(--ombre);
 }
-.admin-page .admin-panneau h2 { margin-top: 0; }
+
+.admin-page .admin-panneau h2 {
+    margin-top: 0;
+}
+
+/* ==========================
+   FILTRES ET FORMULAIRES
+   ========================== */
+
 .admin-page .admin-filtres {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 2fr 1fr 1fr;
     gap: 16px;
+    align-items: end;
     margin-bottom: 16px;
 }
-.admin-page label { display: block; font-weight: var(--gras); margin-bottom: 6px; }
-.admin-page input, .admin-page select {
+
+.admin-page .admin-filtres > div {
+    min-width: 0;
+}
+
+.admin-page label {
+    display: block;
+    font-weight: var(--gras);
+    margin-bottom: 6px;
+}
+
+.admin-page input,
+.admin-page select {
+    box-sizing: border-box;
     width: 100%;
     border: 1px solid var(--bordure);
     border-radius: var(--radius);
@@ -69,18 +137,65 @@
     background: var(--blanc);
     font: inherit;
 }
+
 .admin-page :is(input, select, button, a):focus-visible {
     outline: 2px solid var(--rouge);
     outline-offset: 3px;
 }
-.admin-page #admin-compteur, .admin-page .admin-note { color: var(--gris); font-size: 14px; }
-.admin-page .admin-tableau { overflow-x: auto; }
-.admin-page table { border-collapse: collapse; width: 100%; min-width: 640px; }
-.admin-page th, .admin-page td { padding: 15px 12px; text-align: left; border-bottom: 1px solid var(--bordure); }
-.admin-page th { background: var(--gris-clair); font-size: 14px; color: var(--gris-fonce); }
-.admin-page tbody tr:hover { background: #fafafa; }
-.admin-page .admin-identite strong, .admin-page .admin-identite span { display: block; overflow-wrap: anywhere; }
-.admin-page .admin-identite span { color: var(--gris); font-size: 14px; }
+
+.admin-page #admin-compteur,
+.admin-page .admin-note {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+/* ==========================
+   TABLEAU DES UTILISATEURS
+   ========================== */
+
+.admin-page .admin-tableau {
+    overflow-x: auto;
+}
+
+.admin-page table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 1050px;
+}
+
+.admin-page th,
+.admin-page td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--bordure);
+    vertical-align: middle;
+}
+
+.admin-page th {
+    background: var(--gris-clair);
+    font-size: 14px;
+    color: var(--gris-fonce);
+}
+
+.admin-page tbody tr:hover {
+    background: #fafafa;
+}
+
+.admin-page .admin-identite strong,
+.admin-page .admin-identite span {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.admin-page .admin-identite span {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+/* ==========================
+   ROLES UTILISATEURS
+   ========================== */
+
 .admin-page .admin-role {
     display: inline-block;
     padding: 5px 12px;
@@ -90,22 +205,760 @@
     color: var(--gris-fonce);
     background: var(--gris-clair);
 }
-.admin-page .role-1 { background: var(--confirmation); }
-.admin-page .role-2 { background: var(--attente); }
-.admin-page .role-3 { background: #fde9ec; color: var(--rouge-fonce); }
-.admin-page .admin-form-role { display: flex; align-items: center; gap: 8px; margin: 0; }
-.admin-page .admin-form-role select { width: auto; max-width: 165px; }
-.admin-page .admin-form-role .bouton { font-size: 14px; padding: 10px 16px; }
-.admin-page .admin-protege { color: var(--gris); font-size: 14px; }
-.admin-page .admin-message { padding: 14px 18px; border-left: 4px solid var(--rouge); background: var(--gris-clair); border-radius: var(--radius); }
-.admin-page #admin-vide { padding: 20px; text-align: center; color: var(--gris); }
-@media (max-width: 760px) {
-    .admin-page .admin-statistiques { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .admin-page .admin-filtres { grid-template-columns: 1fr; }
-    .admin-page .admin-panneau, .admin-page .admin-entete { padding: 16px; }
-    .admin-page .admin-stat { padding: 14px; }
+
+.admin-page .role-1 {
+    background: var(--confirmation);
 }
+
+.admin-page .role-2 {
+    background: var(--attente);
+}
+
+.admin-page .role-3 {
+    background: #fde9ec;
+    color: var(--rouge-fonce);
+}
+
+.admin-page .admin-form-role {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.admin-page .admin-form-role select {
+    width: auto;
+    max-width: 165px;
+}
+
+.admin-page .admin-form-role .bouton {
+    font-size: 14px;
+    padding: 10px 16px;
+}
+
+.admin-page .admin-protege {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+/* ==========================
+   VERIFICATION EMAIL
+   ========================== */
+
+.admin-page .admin-email-verifie,
+.admin-page .admin-email-non-verifie {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: var(--radius-bouton);
+    font-size: 13px;
+    font-weight: var(--gras);
+}
+
+.admin-page .admin-email-verifie {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.admin-page .admin-email-non-verifie {
+    background: #fff3e0;
+    color: #a65c00;
+}
+
+/* ==========================
+   SUPPRESSION DES COMPTES
+   ========================== */
+
+.admin-page .admin-bouton-supprimer {
+    background: var(--blanc);
+    color: var(--rouge);
+    border: 1px solid var(--rouge);
+    border-radius: var(--radius);
+    padding: 9px 14px;
+    cursor: pointer;
+    font-weight: var(--gras);
+    font-family: inherit;
+    transition: background var(--transition),
+                color var(--transition);
+}
+
+.admin-page .admin-bouton-supprimer:hover {
+    background: var(--rouge);
+    color: var(--blanc);
+}
+
+/* ==========================
+   MESSAGES ADMINISTRATEUR
+   ========================== */
+
+.admin-page .admin-message {
+    padding: 14px 18px;
+    border-left: 4px solid var(--rouge);
+    background: var(--gris-clair);
+    border-radius: var(--radius);
+}
+
+.admin-page #admin-vide {
+    padding: 20px;
+    text-align: center;
+    color: var(--gris);
+}
+
+/* ==========================
+   TABLEAU DE BORD GENERAL
+   ========================== */
+
+.admin-page .dashboard-statistiques {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 20px 0 35px;
+}
+
+.admin-page .dashboard-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: var(--blanc);
+    padding: 25px;
+    border-radius: var(--radius-carte);
+    border-left: 4px solid var(--rouge);
+    box-shadow: var(--ombre);
+    transition: transform var(--transition);
+}
+
+.admin-page .dashboard-stat:hover {
+    transform: translateY(-3px);
+}
+
+.admin-page .dashboard-stat span {
+    font-size: 14px;
+    color: var(--gris);
+}
+
+.admin-page .dashboard-stat strong {
+    font-size: 32px;
+    color: var(--rouge);
+}
+
+/* ==========================
+   ALERTE EMAIL
+   ========================== */
+
+.admin-page .dashboard-alerte {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #fff3e0;
+    border-left: 4px solid #e69500;
+    padding: 18px 22px;
+    border-radius: var(--radius);
+    margin-bottom: 35px;
+    color: #805000;
+}
+
+.admin-page .dashboard-alerte p {
+    margin: 0;
+}
+
+.admin-page .dashboard-alerte a {
+    color: #805000;
+    font-weight: var(--gras);
+    text-decoration: underline;
+}
+
+/* ==========================
+   REPARTITION DES ACTIVITES
+   ========================== */
+
+.admin-page .dashboard-repartition {
+    background: var(--blanc);
+    padding: 30px;
+    border-radius: var(--radius-carte);
+    margin-bottom: 35px;
+    box-shadow: var(--ombre);
+}
+
+.admin-page .dashboard-repartition h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.admin-page .dashboard-type {
+    margin-bottom: 20px;
+}
+
+.admin-page .dashboard-type:last-child {
+    margin-bottom: 0;
+}
+
+.admin-page .dashboard-type-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.admin-page .dashboard-type-entete span {
+    color: var(--gris-fonce);
+    font-size: 15px;
+}
+
+.admin-page .dashboard-barre {
+    height: 12px;
+    background: var(--gris-clair);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.admin-page .dashboard-progression {
+    height: 100%;
+    background: var(--rouge);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+/* ==========================
+   RACCOURCIS ADMINISTRATEUR
+   ========================== */
+
+.admin-page .dashboard-raccourcis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 20px 0 35px;
+}
+
+.admin-page .dashboard-raccourci {
+    display: flex;
+    flex-direction: column;
+    background: var(--blanc);
+    padding: 25px;
+    border-radius: var(--radius-carte);
+    border: 1px solid var(--bordure);
+    text-decoration: none;
+    color: var(--gris-fonce);
+    box-shadow: var(--ombre);
+    transition: transform var(--transition),
+                border-color var(--transition);
+}
+
+.admin-page .dashboard-raccourci:hover {
+    border-color: var(--rouge);
+    transform: translateY(-3px);
+}
+
+.admin-page .dashboard-raccourci h3 {
+    color: var(--rouge);
+    margin: 0 0 12px;
+}
+
+.admin-page .dashboard-raccourci p {
+    color: var(--gris);
+    margin: 0 0 20px;
+}
+
+.admin-page .dashboard-raccourci span {
+    color: var(--rouge);
+    font-weight: var(--gras);
+    margin-top: auto;
+}
+
+/* ==========================
+   RESPONSIVE - TABLETTE
+   ========================== */
+
+@media screen and (max-width: 1000px) {
+
+    .admin-page .admin-statistiques,
+    .admin-page .dashboard-statistiques {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-page .admin-filtres {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .admin-page .admin-filtres > div:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ==========================
+   RESPONSIVE - MOBILE
+   ========================== */
+
+@media screen and (max-width: 600px) {
+
+    .admin-page {
+        padding-top: 20px;
+        padding-bottom: 30px;
+    }
+
+    .admin-page .admin-statistiques,
+    .admin-page .dashboard-statistiques,
+    .admin-page .dashboard-raccourcis,
+    .admin-page .admin-filtres {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-page .admin-panneau,
+    .admin-page .admin-entete {
+        padding: 16px;
+    }
+
+    .admin-page .admin-stat {
+        padding: 14px;
+    }
+
+    .admin-page .dashboard-stat,
+    .admin-page .dashboard-repartition,
+    .admin-page .dashboard-raccourci {
+        padding: 20px;
+    }
+
+    .admin-page .dashboard-alerte {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-page .dashboard-type-entete {
+        flex-wrap: wrap;
+    }
+}
+
+/* ==========================
+   ACCESSIBILITE
+   ========================== */
+
 @media (prefers-reduced-motion: reduce) {
-    .admin-page .admin-stat { transition: none; }
-    .admin-page .admin-stat:hover { transform: none; }
+
+    .admin-page .admin-stat,
+    .admin-page .dashboard-stat,
+    .admin-page .dashboard-raccourci,
+    .admin-page .dashboard-progression,
+    .admin-page .admin-bouton-supprimer {
+        transition: none;
+    }
+
+    .admin-page .admin-stat:hover,
+    .admin-page .dashboard-stat:hover,
+    .admin-page .dashboard-raccourci:hover {
+        transform: none;
+    }
+}
+
+/* ==========================
+   DASHBOARD - NOUVELLE IDENTITE
+   ========================== */
+
+.admin-dashboard {
+    --dashboard-rouge: #a50e29;
+    --dashboard-bordeaux: #790c23;
+    --dashboard-noir: #252833;
+    --dashboard-gris: #747784;
+    --dashboard-fond: #f5f6f8;
+    --dashboard-ombre: 0 5px 25px rgba(30, 35, 50, 0.05);
+
+    padding-top: 35px;
+    padding-bottom: 60px;
+}
+
+.admin-dashboard h2 {
+    color: var(--dashboard-noir);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 35px 0 20px;
+}
+
+/* ==========================
+   BANNIERE DE BIENVENUE
+   ========================== */
+
+.admin-dashboard .admin-entete {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(
+        120deg,
+        var(--dashboard-bordeaux),
+        var(--dashboard-rouge)
+    );
+    border: none;
+    border-radius: 22px;
+    padding: 45px;
+    margin-bottom: 35px;
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgba(121, 12, 35, 0.15);
+}
+
+.admin-dashboard .admin-entete::before,
+.admin-dashboard .admin-entete::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.admin-dashboard .admin-entete::before {
+    width: 350px;
+    height: 350px;
+    right: -80px;
+    top: -160px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.admin-dashboard .admin-entete::after {
+    width: 250px;
+    height: 250px;
+    right: -30px;
+    top: -110px;
+    border: 45px solid rgba(255, 255, 255, 0.05);
+}
+
+.admin-dashboard .admin-sur-titre {
+    color: #f3bdc7;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+}
+
+.admin-dashboard .admin-entete h1 {
+    color: #ffffff;
+    font-size: clamp(26px, 4vw, 38px);
+    letter-spacing: -1.5px;
+    margin: 15px 0;
+}
+
+.admin-dashboard .admin-entete p {
+    color: #f5dce1;
+    max-width: 550px;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* ==========================
+   INDICATEURS
+   ========================== */
+
+.admin-dashboard .dashboard-statistiques {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0 0 30px;
+}
+
+.admin-dashboard .dashboard-stat {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #edf0f3;
+    border-radius: 18px;
+    padding: 25px;
+    gap: 12px;
+    box-shadow: var(--dashboard-ombre);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.admin-dashboard .dashboard-stat:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(30, 35, 50, 0.09);
+}
+
+.admin-dashboard .dashboard-stat span {
+    color: var(--dashboard-gris);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.admin-dashboard .dashboard-stat strong {
+    color: var(--dashboard-noir);
+    font-size: 36px;
+    font-weight: 750;
+    letter-spacing: -1.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================
+   ICONES DES INDICATEURS
+   ========================== */
+
+.admin-dashboard .dashboard-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: #fcebef;
+    color: var(--dashboard-rouge);
+}
+
+.admin-dashboard .dashboard-icone svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.admin-dashboard .dashboard-stat:nth-child(2)
+.dashboard-icone {
+    background: #e9f4ef;
+    color: #28755d;
+}
+
+.admin-dashboard .dashboard-stat:nth-child(3)
+.dashboard-icone {
+    background: #edf1fa;
+    color: #365c9c;
+}
+
+.admin-dashboard .dashboard-stat:nth-child(4)
+.dashboard-icone {
+    background: #f1edf8;
+    color: #73529c;
+}
+
+/* ==========================
+   ALERTE EMAIL
+   ========================== */
+
+.admin-dashboard .dashboard-alerte {
+    background: #ffffff;
+    border: 1px solid #f0dfc1;
+    border-radius: 14px;
+    padding: 20px 25px;
+    box-shadow: var(--dashboard-ombre);
+    color: #805000;
+}
+
+.admin-dashboard .dashboard-alerte strong {
+    color: #a56a13;
+}
+
+.admin-dashboard .dashboard-alerte a {
+    text-decoration: none;
+    font-size: 13px;
+    color: #a56a13;
+}
+
+.admin-dashboard .dashboard-alerte a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================
+   STATISTIQUES ACTIVITES
+   ========================== */
+
+.admin-dashboard .dashboard-activites {
+    background: var(--dashboard-noir);
+    border-radius: 20px;
+    padding: 30px;
+    gap: 0;
+    box-shadow: var(--dashboard-ombre);
+}
+
+.admin-dashboard .dashboard-activites .dashboard-stat {
+    background: transparent;
+    border: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 15px 25px;
+}
+
+.admin-dashboard .dashboard-activites
+.dashboard-stat:last-child {
+    border-right: none;
+}
+
+.admin-dashboard .dashboard-activites
+.dashboard-stat:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.admin-dashboard .dashboard-activites
+.dashboard-stat span {
+    color: #bfc3cf;
+}
+
+.admin-dashboard .dashboard-activites
+.dashboard-stat strong {
+    color: #ffffff;
+}
+
+/* ==========================
+   REPARTITION DES ACTIVITES
+   ========================== */
+
+.admin-dashboard .dashboard-repartition {
+    background: #ffffff;
+    border: 1px solid #edf0f3;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--dashboard-ombre);
+}
+
+.admin-dashboard .dashboard-repartition h2 {
+    margin-top: 0;
+}
+
+.admin-dashboard .dashboard-type {
+    margin-bottom: 25px;
+}
+
+.admin-dashboard .dashboard-type:last-child {
+    margin-bottom: 0;
+}
+
+.admin-dashboard .dashboard-type-entete span {
+    color: var(--dashboard-noir);
+    font-weight: 500;
+}
+
+.admin-dashboard .dashboard-type-entete strong {
+    color: var(--dashboard-gris);
+    font-size: 13px;
+}
+
+.admin-dashboard .dashboard-barre {
+    height: 9px;
+    background: #f0f1f4;
+}
+
+.admin-dashboard .dashboard-progression {
+    background: var(--dashboard-rouge);
+}
+
+.admin-dashboard .dashboard-type:nth-of-type(2)
+.dashboard-progression {
+    background: #df8798;
+}
+
+.admin-dashboard .dashboard-type:nth-of-type(3)
+.dashboard-progression {
+    background: #e8c6ce;
+}
+
+/* ==========================
+   ACCES RAPIDES
+   ========================== */
+
+.admin-dashboard .dashboard-raccourcis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-dashboard .dashboard-raccourci {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #edf0f3;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: var(--dashboard-ombre);
+}
+
+.admin-dashboard .dashboard-raccourci h3 {
+    color: var(--dashboard-noir);
+    font-size: 17px;
+}
+
+.admin-dashboard .dashboard-raccourci p {
+    color: var(--dashboard-gris);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.admin-dashboard .dashboard-raccourci span {
+    color: var(--dashboard-rouge);
+    font-size: 13px;
+}
+
+.admin-dashboard .dashboard-raccourci:hover {
+    border-color: var(--dashboard-rouge);
+    transform: translateY(-3px);
+}
+
+/* ==========================
+   RESPONSIVE
+   ========================== */
+
+@media (max-width: 1000px) {
+
+    .admin-dashboard .dashboard-statistiques {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-dashboard .dashboard-activites
+    .dashboard-stat:nth-child(2) {
+        border-right: none;
+    }
+
+    .admin-dashboard .dashboard-activites
+    .dashboard-stat:nth-child(-n+2) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .admin-dashboard .admin-entete {
+        padding: 28px 22px;
+        border-radius: 16px;
+    }
+
+    .admin-dashboard .dashboard-statistiques {
+        gap: 12px;
+    }
+
+    .admin-dashboard .dashboard-stat {
+        padding: 18px;
+    }
+
+    .admin-dashboard .dashboard-stat strong {
+        font-size: 28px;
+    }
+
+    .admin-dashboard .dashboard-stat span {
+        font-size: 12px;
+    }
+
+    .admin-dashboard .dashboard-activites {
+        padding: 15px;
+        gap: 0;
+    }
+
+    .admin-dashboard .dashboard-activites
+    .dashboard-stat {
+        padding: 18px 12px;
+    }
+
+    .admin-dashboard .dashboard-repartition {
+        padding: 20px;
+    }
+
+    .admin-dashboard .dashboard-raccourcis {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-dashboard .dashboard-stat,
+    .admin-dashboard .dashboard-raccourci,
+    .admin-dashboard .dashboard-progression {
+        transition: none;
+    }
+
+    .admin-dashboard .dashboard-stat:hover,
+    .admin-dashboard .dashboard-raccourci:hover {
+        transform: none;
+    }
 }

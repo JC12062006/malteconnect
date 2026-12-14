@@ -32,14 +32,18 @@
 
         <link rel="stylesheet" href="css/accueil_connecte.css">
 
-    <?php if (
-        $_SESSION['user']['id_role'] == 1 ||
-        $_SESSION['user']['id_role'] == 2
-    ) { ?>
+        <?php if (
+            $_SESSION['user']['id_role'] == 1 ||
+            $_SESSION['user']['id_role'] == 2
+        ) { ?>
 
-        <link rel="stylesheet" href="css/benevole.css">
+            <link rel="stylesheet" href="css/benevole.css">
 
-    <?php } ?>
+        <?php } elseif ($_SESSION['user']['id_role'] == 3) { ?>
+
+            <link rel="stylesheet" href="css/admin.css">
+
+        <?php } ?>
 
     <?php } ?>
 
@@ -132,9 +136,18 @@
 <nav aria-label="Navigation principale">
 
     <a href="index.php?page=accueil">
-        Accueil
-    </a>
 
+        <?php if (($_SESSION['user']['id_role'] ?? 0) == 3) { ?>
+
+            Tableau de bord
+
+        <?php } else { ?>
+
+            Accueil
+
+        <?php } ?>
+
+    </a>
     <?php if (empty($_SESSION['user'])) { ?>
 
         <a href="index.php?page=connexion">

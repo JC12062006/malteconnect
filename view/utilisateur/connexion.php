@@ -63,6 +63,17 @@ if (isset($_POST['valider']) && empty($_SESSION['user'])) {
 
     } else {
 
+    // Enregistrement de la dernière connexion
+        $req = $bdd->prepare("
+            UPDATE utilisateur
+            SET derniere_connexion = NOW()
+            WHERE id = :id
+        ");
+
+        $req->execute([
+            'id' => $utilisateur['id']
+        ]);
+
         // Sécurisation de la session
         session_regenerate_id(true);
 
