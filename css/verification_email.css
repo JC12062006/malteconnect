@@ -1,0 +1,144 @@
+/* ==========================
+   VERIFICATION DE L'EMAIL
+   ========================== */
+
+.verification-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65vh;
+    padding: 50px 20px;
+}
+
+.verification-carte {
+    width: 100%;
+    max-width: 550px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    padding: 45px 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    border-top: 5px solid #E2001A;
+}
+
+.verification-carte h1 {
+    font-size: 28px;
+    color: #333333;
+    margin-bottom: 20px;
+}
+
+.verification-carte p {
+    color: #666666;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.verification-icone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background-color: #fff0f1;
+    color: #E2001A;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.verification-icone.succes {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.verification-icone.erreur {
+    background-color: #fff0f1;
+    color: #E2001A;
+}
+
+.verification-carte .bouton {
+    display: inline-block;
+    background-color: #E2001A;
+    color: #ffffff;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.verification-carte .bouton:hover {
+    background-color: #B80015;
+}
+
+.verification-carte .formulaire {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+}
+
+.verification-carte input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.verification-carte input:focus {
+    outline: 2px solid #E2001A;
+}
+
+.verification-carte .lien-mdp-oublie {
+    margin-top: 25px;
+    margin-bottom: 0;
+}
+
+.verification-carte .lien-mdp-oublie a {
+    color: #E2001A;
+    text-decoration: none;
+}
+
+.verification-carte .lien-mdp-oublie a:hover {
+    text-decoration: underline;
+}
+
+.verification-carte .message-connexion.succes {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.verification-carte .message-connexion.erreur {
+    background-color: #fff0f1;
+    color: #E2001A;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* ==========================
+   RESPONSIVE
+   ========================== */
+
+@media screen and (max-width: 600px) {
+
+    .verification-carte {
+        padding: 30px 20px;
+    }
+
+    .verification-carte h1 {
+        font-size: 23px;
+    }
+
+    .verification-container {
+        padding: 30px 15px;
+    }
+}

@@ -62,6 +62,7 @@ if (!empty($_SESSION['user'])) {
         SELECT mdp
         FROM utilisateur
         WHERE id = :id
+        AND email_verifie = TRUE
     ");
 
     $req->execute([
@@ -87,23 +88,25 @@ if (!empty($_SESSION['user'])) {
     }
 }
 
-// ==========================
-// Protection de la réinitialisation
-// ==========================
+    // ==========================
+    // Protection des pages sensibles
+    // ==========================
 
-if (in_array($page, [
-    'mot_de_passe_oublie',
-    'reinitialiser_mdp'
-], true)) {
+    if (in_array($page, [
+        'mot_de_passe_oublie',
+        'reinitialiser_mdp',
+        'verificationemail',
+        'renvoyerverification'
+    ], true)) {
 
-    header('Cache-Control: no-store');
-    header('Referrer-Policy: no-referrer');
-}
+        header('Cache-Control: no-store');
+        header('Referrer-Policy: no-referrer');
+    }
 
-// Chargement du header
-require_once("view/commun/header.php");
+    // Chargement du header
+    require_once("view/commun/header.php");
 
-switch($page) {
+    switch($page) {
 
     // ==========================
     // Accueil
@@ -146,6 +149,14 @@ switch($page) {
 
     case 'inscription':
         require_once("view/utilisateur/inscription.php");
+        break;
+
+    case 'verificationemail':
+        require_once("view/utilisateur/verification_email.php");
+        break;
+
+    case 'renvoyerverification':
+        require_once("view/utilisateur/renvoyer_verification.php");
         break;
 
     case 'mot_de_passe_oublie':

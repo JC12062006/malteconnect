@@ -59,6 +59,13 @@
 
     <link rel="stylesheet" href="css/inscription.css">
 
+<?php } elseif (
+    $page == 'verificationemail' ||
+    $page == 'renvoyerverification'
+) { ?>
+
+    <link rel="stylesheet" href="css/verification_email.css">
+
 <?php } elseif ($page == 'profil') { ?>
 
     <link rel="stylesheet" href="css/profil.css">

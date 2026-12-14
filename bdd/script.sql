@@ -21,9 +21,16 @@ CREATE TABLE utilisateur (
     prenom VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
     mdp VARCHAR(255) NOT NULL,
+
+    email_verifie BOOLEAN NOT NULL DEFAULT FALSE,
+    verification_token_hash CHAR(64) NULL UNIQUE,
+    verification_expire DATETIME NULL,
+    verification_demande DATETIME NULL,
+
     reset_token_hash CHAR(64) NULL UNIQUE,
     reset_expire DATETIME NULL,
     reset_demande DATETIME NULL,
+
     tel VARCHAR(255) NOT NULL,
     date_naissance DATE NOT NULL,
     date_inscription TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

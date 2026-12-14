@@ -1,5 +1,7 @@
 <?php
 
+require_once ROOT . 'includes/verification_email.php';
+
 $message = "";
 
 if (isset($_POST['valider']) && empty($_SESSION['user'])) {
@@ -10,8 +12,18 @@ if (isset($_POST['valider']) && empty($_SESSION['user'])) {
         exit('Requête invalide.');
     }
 
-    if (!motDePasseValide($_POST['mdp'] ?? null)) {
+    if (
+        !is_string($_POST['email'] ?? null) ||
+        !filter_var($_POST['email'], FILTER_VALIDATE_EMAIL) ||
+        strlen($_POST['email']) > 255
+    ) {
+
+        $message = "Veuillez saisir une adresse email valide.";
+
+    } elseif (!motDePasseValide($_POST['mdp'] ?? null)) {
+
         $message = aideMotDePasse();
+
     } else {
         $id_etablissement = null;
 
@@ -69,7 +81,26 @@ if (isset($_POST['valider']) && empty($_SESSION['user'])) {
                 ':id_role' => 1
             ]);
 
-            $message = "Compte créé avec succès.";
+                        // Récupération de l'identifiant du nouvel utilisateur
+            $id_utilisateur = $bdd->lastInsertId();
+
+            // Envoi du mail de confirmation
+            if (envoyerVerificationEmail(
+                $bdd,
+                $id_utilisateur,
+                $_POST['email'],
+                $_POST['prenom']
+            )) {
+
+                $message = "Votre compte a été créé avec succès.
+                Consultez votre boîte mail pour confirmer votre adresse email.";
+
+            } else {
+
+                $message = "Votre compte a été créé, mais le mail de confirmation
+                n'a pas pu être envoyé. Vous pouvez demander un nouvel envoi.";
+
+            }
         }
     }
 }

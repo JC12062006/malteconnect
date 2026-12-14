@@ -51,6 +51,11 @@ if (isset($_POST['valider']) && empty($_SESSION['user'])) {
         $message = "Adresse email ou mot de passe incorrect.";
         $type_message = "erreur";
 
+    } elseif (!(bool) $utilisateur['email_verifie']) {
+
+        $message = "Veuillez confirmer votre adresse email avant de vous connecter.";
+        $type_message = "erreur";
+
     } elseif (!in_array((int) $utilisateur['id_role'], [1, 2, 3], true)) {
 
         $message = "Votre rôle utilisateur est invalide.";
@@ -147,6 +152,13 @@ if (isset($_POST['valider']) && empty($_SESSION['user'])) {
 
                         <a href="index.php?page=mot_de_passe_oublie">
                             Mot de passe oublié ?
+                        </a>
+                    </p>
+
+                    <p class="lien-mdp-oublie">
+
+                        <a href="index.php?page=renvoyerverification">
+                            Vous n'avez pas reçu votre mail de confirmation ?
                         </a>
 
                     </p>
