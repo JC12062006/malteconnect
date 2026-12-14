@@ -159,3 +159,142 @@
         font-size: 24px;
     }
 }
+
+/* ========================================
+   POPUP DE CONFIRMATION D'INSCRIPTION
+   ======================================== */
+
+.popup-inscription {
+    width: calc(100% - 32px);
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    margin: auto;
+    padding: 32px;
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius-carte);
+    background: var(--blanc);
+    color: var(--gris-fonce);
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+/* Arrière-plan du popup */
+
+.popup-inscription::backdrop {
+    background: rgba(25, 25, 30, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+/* Icône de réussite */
+
+.popup-inscription-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e8f5eb;
+    color: #287a42;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Titre et texte */
+
+.popup-inscription h2 {
+    color: var(--noir);
+    font-size: 25px;
+    margin: 0 0 15px;
+}
+
+.popup-inscription p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Bloc de confirmation email */
+
+.popup-inscription-email {
+    background: var(--gris-clair);
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 22px 0;
+}
+
+.popup-inscription-email svg {
+    color: var(--rouge-fonce);
+    margin-bottom: 12px;
+}
+
+.popup-inscription-email h3 {
+    color: var(--rouge-fonce);
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.popup-inscription-email p {
+    margin: 0;
+}
+
+/* Adresse email de confirmation */
+
+.popup-inscription-adresse {
+    display: block;
+    font-size: 14px;
+    color: var(--gris-fonce);
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Informations complémentaires */
+
+.popup-inscription .popup-inscription-aide {
+    color: var(--gris);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Bouton de confirmation */
+
+.popup-inscription-bouton {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    text-decoration: none;
+    text-align: center;
+    background-color: var(--rouge);
+    color: var(--blanc);
+    border-radius: var(--radius-bouton);
+    font-weight: var(--gras);
+    transition: background var(--transition);
+}
+
+.popup-inscription-bouton:hover {
+    background-color: var(--rouge-fonce);
+    color: var(--blanc);
+}
+
+/* Responsive mobile */
+
+@media screen and (max-width: 600px) {
+
+    .popup-inscription {
+        padding: 24px;
+    }
+
+    .popup-inscription h2 {
+        font-size: 22px;
+    }
+
+    .popup-inscription-email {
+        padding: 15px;
+    }
+
+}

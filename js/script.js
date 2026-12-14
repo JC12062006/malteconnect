@@ -149,3 +149,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+/* ========================================
+   CONFIRMATION D'INSCRIPTION
+   ======================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const popup = document.getElementById("popup-inscription");
+
+    if (popup) {
+        popup.showModal();
+    }
+
+});
