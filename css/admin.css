@@ -998,3 +998,186 @@
     background: var(--gris-clair);
     color: var(--gris);
 }
+
+/* ========================================
+   22. FENETRE DE CONFIRMATION
+   ======================================== */
+
+.admin-page .admin-modal {
+    width: calc(100% - 32px);
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    margin: auto;
+    padding: 30px;
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius-carte);
+    background: var(--blanc);
+    color: var(--gris-fonce);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.admin-page .admin-modal::backdrop {
+    background: rgba(25, 25, 30, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+/* En-tête de la fenêtre */
+
+.admin-page .admin-modal-entete {
+    margin-bottom: 22px;
+}
+
+.admin-page .admin-modal-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin-bottom: 18px;
+    border-radius: 16px;
+    background: #fde9ec;
+    color: var(--rouge);
+}
+
+.admin-page .admin-modal-entete h2 {
+    font-size: 23px;
+    margin: 0 0 12px;
+}
+
+.admin-page .admin-modal-entete p {
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Informations de l'utilisateur */
+
+.admin-page .admin-modal-utilisateur {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: var(--gris-clair);
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+.admin-page .admin-modal-utilisateur strong {
+    font-size: 16px;
+}
+
+.admin-page .admin-modal-utilisateur span,
+.admin-page .admin-modal-utilisateur small {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+/* Message d'avertissement */
+
+.admin-page .admin-modal-avertissement {
+    background: #fff3f4;
+    border-left: 3px solid var(--rouge);
+    border-radius: var(--radius);
+    padding: 15px;
+    margin-bottom: 22px;
+}
+
+.admin-page .admin-modal-avertissement strong {
+    color: var(--rouge-fonce);
+    font-size: 13px;
+}
+
+.admin-page .admin-modal-avertissement p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 8px 0 0;
+}
+
+/* Case de confirmation */
+
+.admin-page .admin-modal-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+.admin-page .admin-modal-confirmation input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    min-height: 0;
+    padding: 0;
+    flex-shrink: 0;
+    margin-top: 3px;
+    accent-color: var(--rouge);
+    cursor: pointer;
+}
+
+/* Boutons de confirmation */
+
+.admin-page .admin-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.admin-page .admin-modal-annuler,
+.admin-page .admin-modal-valider {
+    padding: 12px 18px;
+    border-radius: var(--radius-bouton);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: var(--gras);
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.admin-page .admin-modal-annuler {
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    color: var(--gris-fonce);
+}
+
+.admin-page .admin-modal-annuler:hover {
+    background: var(--gris-clair);
+}
+
+.admin-page .admin-modal-valider {
+    background: var(--rouge);
+    color: var(--blanc);
+    border: 1px solid var(--rouge);
+}
+
+.admin-page .admin-modal-valider:hover:not(:disabled) {
+    background: var(--rouge-fonce);
+}
+
+.admin-page .admin-modal-valider:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Responsive mobile */
+
+@media screen and (max-width: 600px) {
+
+    .admin-page .admin-modal {
+        padding: 22px;
+    }
+
+    .admin-page .admin-modal-actions {
+        flex-direction: column;
+    }
+
+    .admin-page .admin-modal-actions button {
+        width: 100%;
+    }
+
+}

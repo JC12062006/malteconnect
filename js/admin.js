@@ -61,3 +61,87 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 });
+
+/* ========================================
+   CONFIRMATION DE SUPPRESSION
+   ======================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const modal = document.getElementById("admin-modal-suppression");
+
+    if (!modal) return;
+
+    const nom = document.getElementById("admin-modal-nom");
+    const email = document.getElementById("admin-modal-email");
+    const inscriptions = document.getElementById("admin-modal-inscriptions");
+    const id = document.getElementById("admin-modal-id");
+
+    const confirmation = document.getElementById("admin-confirmation-suppression");
+    const annuler = document.getElementById("admin-annuler-suppression");
+    const valider = document.getElementById("admin-valider-suppression");
+    const formulaire = document.getElementById("admin-form-suppression");
+
+    // Ouvrir la fenêtre de confirmation.
+
+    document.querySelectorAll(".admin-bouton-supprimer")
+        .forEach(function (bouton) {
+
+            bouton.addEventListener("click", function () {
+
+                nom.textContent = bouton.dataset.nom;
+                email.textContent = bouton.dataset.email;
+
+                inscriptions.textContent =
+                    bouton.dataset.inscriptions + " inscription(s)";
+
+                id.value = bouton.dataset.id;
+
+                confirmation.checked = false;
+                valider.disabled = true;
+
+                modal.showModal();
+
+            });
+
+        });
+
+    // Activer le bouton après confirmation.
+
+    confirmation.addEventListener("change", function () {
+
+        valider.disabled = !confirmation.checked;
+
+    });
+
+    // Annuler la suppression.
+
+    annuler.addEventListener("click", function () {
+
+        modal.close();
+
+    });
+
+    // Vérifier la confirmation avant l'envoi.
+
+    formulaire.addEventListener("submit", function (event) {
+
+        if (!confirmation.checked || !id.value) {
+
+            event.preventDefault();
+
+        }
+
+    });
+
+    // Réinitialiser la fenêtre après fermeture.
+
+    modal.addEventListener("close", function () {
+
+        confirmation.checked = false;
+        valider.disabled = true;
+        id.value = "";
+
+    });
+
+});
