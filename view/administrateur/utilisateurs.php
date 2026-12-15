@@ -48,6 +48,7 @@
         // ==========================
         // Supprimer un utilisateur
         // ==========================
+        
 
         if (isset($_POST['supprimer_utilisateur'])) {
 
@@ -162,10 +163,10 @@
                         $bdd->rollBack();
                     }
 
-                    error_log('Malte Connect : échec de suppression.');
-
-                    $_SESSION['message_admin'] =
-                        'Une erreur est survenue pendant la suppression.';
+                    echo '<pre>';
+                    echo htmlspecialchars($e->getMessage());
+                    echo '</pre>';
+                    exit;
                 }
             }
 
@@ -202,48 +203,51 @@
 
         $utilisateurs = $req->fetchAll(PDO::FETCH_ASSOC);
 
-        // ==========================
-        // STATUT D'ACTIVITE DU COMPTE
-        // ==========================
+function statutActiviteCompte($derniereConnexion)
+{
+    if (empty($derniereConnexion)) {
+        return [
+            'libelle' => 'Non enregistrée',
+            'classe' => 'inconnu'
+        ];
+    }
 
-        function statutActiviteCompte($derniereConnexion)
-        {
-            if (empty($derniereConnexion)) {
-                return [
-                    'libelle' => 'Non enregistrée',
-                    'classe' => 'inconnu'
-                ];
-            }
+    try {
+        $maintenant = new DateTimeImmutable();
+        $connexion = new DateTimeImmutable($derniereConnexion);
+    } catch (Exception $e) {
+        return [
+            'libelle' => 'Non enregistrée',
+            'classe' => 'inconnu'
+        ];
+    }
 
-            $maintenant = new DateTimeImmutable();
-            $connexion = new DateTimeImmutable($derniereConnexion);
+    if ($connexion <= $maintenant->modify('-2 years')) {
+        return [
+            'libelle' => 'À examiner',
+            'classe' => 'a-examiner'
+        ];
+    }
 
-            if ($connexion <= $maintenant->modify('-2 years')) {
-                return [
-                    'libelle' => 'À examiner',
-                    'classe' => 'a-examiner'
-                ];
-            }
+    if ($connexion <= $maintenant->modify('-1 year')) {
+        return [
+            'libelle' => 'Inactif',
+            'classe' => 'inactif'
+        ];
+    }
 
-            if ($connexion <= $maintenant->modify('-1 year')) {
-                return [
-                    'libelle' => 'Inactif',
-                    'classe' => 'inactif'
-                ];
-            }
+    if ($connexion <= $maintenant->modify('-6 months')) {
+        return [
+            'libelle' => 'Peu actif',
+            'classe' => 'peu-actif'
+        ];
+    }
 
-            if ($connexion <= $maintenant->modify('-6 months')) {
-                return [
-                    'libelle' => 'Peu actif',
-                    'classe' => 'peu-actif'
-                ];
-            }
-
-            return [
-                'libelle' => 'Actif',
-                'classe' => 'actif'
-            ];
-        }
+    return [
+        'libelle' => 'Actif',
+        'classe' => 'actif'
+    ];
+}
 
         $nb_benevoles = 0;
         $nb_responsables = 0;
