@@ -43,6 +43,11 @@
     width: auto;
 }
 
+.site-header nav a.bouton:hover {
+    color: white;
+    font-weight: bold;
+}
+
 .formulaire-deconnexion {
     display: inline-flex;
     margin: 0;
