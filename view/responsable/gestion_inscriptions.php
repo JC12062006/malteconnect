@@ -1,3 +1,4 @@
+
 <?php
 
 // Vérification de la session
@@ -151,6 +152,11 @@ $sql = "
         a.heure_debut,
         a.heure_fin,
         a.nb_place,
+        GREATEST(0, a.nb_place - (
+            SELECT COUNT(*) FROM inscription ic
+            WHERE ic.id_activite = a.id
+            AND ic.statut = 'confirmee'
+        )) AS places_restantes,
         a.cloturee,
         TIMESTAMP(a.date_activite, a.heure_debut) > NOW() AS a_venir
 
@@ -391,6 +397,7 @@ $compteurs = $req->fetch(PDO::FETCH_ASSOC);
                         <th>Activité</th>
                         <th>Date d'inscription</th>
                         <th>Statut</th>
+                        <th>Places restantes</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -457,6 +464,19 @@ $compteurs = $req->fetch(PDO::FETCH_ASSOC);
                         </td>
 
                             <td>
+                                <?php if (!$ins['a_venir'] || $ins['cloturee']) { ?>
+                                    <small>Activité indisponible</small>
+                                <?php } else { ?>
+                                    <strong class="places-restantes <?= (int)$ins['places_restantes'] === 0 ? 'places-complet' : ((int)$ins['places_restantes'] <= 2 ? 'places-faibles' : 'places-disponibles') ?>">
+                                        <?= (int)$ins['places_restantes'] ?> / <?= (int)$ins['nb_place'] ?>
+                                    </strong>
+                                    <?php if ((int)$ins['places_restantes'] === 0) { ?>
+                                        <small>Complet</small>
+                                    <?php } ?>
+                                <?php } ?>
+                            </td>
+
+                            <td>
 
                                 <?php if ($ins['statut'] === 'en_attente' && $ins['a_venir'] && !$ins['cloturee']) { ?>
 
@@ -474,6 +494,7 @@ $compteurs = $req->fetch(PDO::FETCH_ASSOC);
                                                 name="modifier_statut"
                                                 value="1"
                                                 class="btn-accepter"
+                                                <?= (int)$ins['places_restantes'] === 0 ? 'disabled' : '' ?>
                                                 onclick="this.form.statut.value='confirmee'">
                                             Accepter
                                         </button>

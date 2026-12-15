@@ -386,3 +386,10 @@
     .inscriptions-compteurs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .inscriptions-compteurs .compteur:first-child { grid-column: 1 / -1; }
 }
+
+/* Places restantes */
+.places-restantes { white-space: nowrap; }
+.places-disponibles { color: #287a42; }
+.places-faibles { color: #8a5a00; }
+.places-complet { color: #b80015; }
+.btn-accepter:disabled { opacity: .45; cursor: not-allowed; }
