@@ -48,6 +48,7 @@
         // ==========================
         // Supprimer un utilisateur
         // ==========================
+        
 
         if (isset($_POST['supprimer_utilisateur'])) {
 
@@ -162,10 +163,10 @@
                         $bdd->rollBack();
                     }
 
-                    error_log('Malte Connect : échec de suppression.');
-
-                    $_SESSION['message_admin'] =
-                        'Une erreur est survenue pendant la suppression.';
+                    echo '<pre>';
+                    echo htmlspecialchars($e->getMessage());
+                    echo '</pre>';
+                    exit;
                 }
             }
 
