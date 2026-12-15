@@ -3,6 +3,7 @@
 require_once ROOT . 'includes/verification_email.php';
 
 $message = "";
+$inscriptionReussie = false;
 
 if (isset($_POST['valider']) && empty($_SESSION['user'])) {
 
@@ -92,8 +93,7 @@ if (isset($_POST['valider']) && empty($_SESSION['user'])) {
                 $_POST['prenom']
             )) {
 
-                $message = "Votre compte a été créé avec succès.
-                Consultez votre boîte mail pour confirmer votre adresse email.";
+                $inscriptionReussie = true;
 
             } else {
 
@@ -121,7 +121,7 @@ if (isset($_POST['valider']) && empty($_SESSION['user'])) {
 
             <h1 class="titre-page">Créer un compte</h1>
 
-            <?php if (empty($_SESSION['user'])) { ?>
+            <?php if (empty($_SESSION['user']) && !$inscriptionReussie) { ?>
 
                 <form method="POST" action="" class="formulaire">
 
@@ -178,11 +178,22 @@ if (isset($_POST['valider']) && empty($_SESSION['user'])) {
                     </button>
                 </form>
 
-            <?php } else { ?>
+                <?php } elseif ($inscriptionReussie) { ?>
 
-                <p class="message-info">Vous êtes déjà connecté.</p>
+                    <p class="message-info">
+                        Votre compte a bien été créé.
+                        Veuillez confirmer votre adresse email.
+                    </p>
 
-            <?php } ?>
+                    <a href="index.php?page=connexion" class="bouton">
+                        Accéder à la connexion
+                    </a>
+
+                <?php } else { ?>
+
+                    <p class="message-info">Vous êtes déjà connecté.</p>
+
+                <?php } ?>
 
             <?php if (!empty($message)) { ?>
                 <p class="message-info">
@@ -193,6 +204,78 @@ if (isset($_POST['valider']) && empty($_SESSION['user'])) {
         </div>
 
     </div>
+
+    <!-- POPUP DE CONFIRMATION D'INSCRIPTION -->
+
+<?php if ($inscriptionReussie) { ?>
+
+    <dialog id="popup-inscription"
+            class="popup-inscription"
+            aria-labelledby="titre-popup-inscription">
+
+        <div class="popup-inscription-icone" aria-hidden="true">
+            &#10003;
+        </div>
+
+        <h2 id="titre-popup-inscription">
+            Inscription réussie !
+        </h2>
+
+        <p>
+            Bienvenue <?= htmlspecialchars($_POST['prenom']) ?> !
+            Votre compte Malte Connect a bien été créé.
+        </p>
+
+        <div class="popup-inscription-email">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="32"
+                 height="32"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 6-10 7L2 6"/>
+
+            </svg>
+
+            <h3>Vérifiez votre boîte mail</h3>
+
+            <p>
+                Un email de confirmation a été envoyé à
+                l'adresse suivante :
+            </p>
+
+            <strong class="popup-inscription-adresse">
+                <?= htmlspecialchars($_POST['email']) ?>
+            </strong>
+
+            <p>
+                Cliquez sur le lien contenu dans cet email
+                pour activer votre compte.
+            </p>
+
+        </div>
+
+        <p class="popup-inscription-aide">
+            Vous n'avez pas reçu notre email ?
+            Pensez à vérifier vos courriers indésirables (spams).
+        </p>
+
+        <a href="index.php?page=connexion"
+           class="bouton popup-inscription-bouton">
+            J'ai compris
+        </a>
+
+    </dialog>
+
+<?php } ?>
+
 
 </main>
 
