@@ -1,4 +1,3 @@
-
 <?php
 
 if (!defined('ROOT') || ($_SESSION['user']['id_role'] ?? 0) != 2) {
@@ -15,7 +14,7 @@ $prenom = $_SESSION['user']['prenom'];
 $req_compteurs = $bdd->prepare("
     SELECT
         COALESCE(SUM(
-            CASE WHEN i.statut = 'accepte' THEN 1 ELSE 0 END
+            CASE WHEN i.statut = 'confirmee' THEN 1 ELSE 0 END
         ), 0) AS confirmee,
 
         COALESCE(SUM(
@@ -25,7 +24,8 @@ $req_compteurs = $bdd->prepare("
     FROM inscription i
     INNER JOIN activite a ON a.id = i.id_activite
 
-    WHERE TIMESTAMP(a.date_activite, a.heure_fin) >= NOW()
+    WHERE TIMESTAMP(a.date_activite, a.heure_debut) > NOW()
+    AND a.cloturee = 0
 ");
 
 $req_compteurs->execute();
@@ -49,6 +49,7 @@ $req = $bdd->prepare("
     INNER JOIN lieu l ON l.id = a.id_lieu
 
     WHERE TIMESTAMP(a.date_activite, a.heure_debut) > NOW()
+    AND a.cloturee = 0
 
     ORDER BY a.date_activite, a.heure_debut
 
@@ -89,7 +90,7 @@ $prochaines_activites = $req->fetchAll(PDO::FETCH_ASSOC);
 
     <div class="benevole-indicateurs">
 
-        <a href="index.php?page=mesinscriptions"
+        <a href="index.php?page=gestion_inscriptions&amp;statut=confirmee"
            class="benevole-indicateur confirme">
 
             <strong>
@@ -102,7 +103,7 @@ $prochaines_activites = $req->fetchAll(PDO::FETCH_ASSOC);
 
         </a>
 
-        <a href="index.php?page=mesinscriptions"
+        <a href="index.php?page=gestion_inscriptions&amp;statut=en_attente"
            class="benevole-indicateur attente">
 
             <strong>

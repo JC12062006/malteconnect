@@ -1,4 +1,3 @@
-
 <?php
 
 // Vérification de la session
@@ -22,128 +21,71 @@ if (empty($_SESSION['csrf_inscriptions'])) {
 // =========================================
 
 if (isset($_POST['modifier_statut'])) {
-
-    if (
-        !isset($_POST['csrf']) ||
-        !hash_equals($_SESSION['csrf_inscriptions'], $_POST['csrf'])
-    ) {
-        exit("Erreur de sécurité.");
+    if (!is_string($_POST['csrf'] ?? null) ||
+        !hash_equals($_SESSION['csrf_inscriptions'], $_POST['csrf'])) {
+        http_response_code(403);
+        exit('Erreur de sécurité.');
     }
 
-    $id_inscription = filter_var(
-        $_POST['id_inscription'] ?? null,
-        FILTER_VALIDATE_INT
-    );
-
+    $id_inscription = filter_var($_POST['id_inscription'] ?? null,
+        FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
     $nouveau_statut = $_POST['statut'] ?? '';
 
-    if (
-        !$id_inscription ||
-        !in_array($nouveau_statut, ['accepte', 'refuse'], true)
-    ) {
-        $_SESSION['message_inscriptions'] = "Demande invalide.";
+    if (!$id_inscription || !in_array($nouveau_statut, ['confirmee', 'refusee'], true)) {
+        $_SESSION['message_inscriptions'] = 'Demande invalide.';
     } else {
-
-        // Récupération de l'inscription et de son activité
-        $req = $bdd->prepare("
-            SELECT 
-                i.id,
-                i.statut,
-                a.id AS id_activite,
-                a.nb_place,
-                a.cloturee,
-                a.date_activite,
-                a.heure_fin
-            FROM inscription i
-            JOIN activite a ON a.id = i.id_activite
-            WHERE i.id = :id
-        ");
-
-        $req->execute(['id' => $id_inscription]);
-        $inscription = $req->fetch(PDO::FETCH_ASSOC);
-
-        if (!$inscription) {
-
-            $_SESSION['message_inscriptions'] = "Inscription introuvable.";
-
-        } else {
-
-            $autorisation = true;
-
-            // Vérification avant acceptation
-            if ($nouveau_statut === 'accepte') {
-
-                if ($inscription['cloturee']) {
-
-                    $autorisation = false;
-                    $_SESSION['message_inscriptions'] =
-                        "Cette activité est clôturée.";
-
-                } elseif (
-                    strtotime($inscription['date_activite'] . ' ' . $inscription['heure_fin']) < time()
-                ) {
-
-                    $autorisation = false;
-                    $_SESSION['message_inscriptions'] =
-                        "Cette activité est déjà terminée.";
-
-                } else {
-
-                    // Nombre de bénévoles déjà acceptés
-                    $req = $bdd->prepare("
-                        SELECT COUNT(*)
-                        FROM inscription
-                        WHERE id_activite = :id_activite
-                        AND statut = 'accepte'
-                    ");
-
-                    $req->execute([
-                        'id_activite' => $inscription['id_activite']
-                    ]);
-
-                    $nb_acceptes = (int) $req->fetchColumn();
-
-                    // Vérification des places disponibles
-                    if (
-                        $inscription['statut'] !== 'accepte' &&
-                        $nb_acceptes >= (int) $inscription['nb_place']
-                    ) {
-
-                        $autorisation = false;
-                        $_SESSION['message_inscriptions'] =
-                            "Il n'y a plus de places disponibles.";
-
-                    }
+        try {
+            $bdd->beginTransaction();
+            // Verrouiller l'activité avant de vérifier les places.
+            $req = $bdd->prepare("SELECT a.id, a.nb_place, a.cloturee,
+                TIMESTAMP(a.date_activite, a.heure_debut) > NOW() AS a_venir
+                FROM activite a WHERE a.id = (
+                    SELECT id_activite FROM inscription WHERE id = :id
+                ) FOR UPDATE");
+            $req->execute(['id' => $id_inscription]);
+            $activite = $req->fetch(PDO::FETCH_ASSOC);
+            if (!$activite) {
+                throw new DomainException('Inscription introuvable.');
+            }
+            $req = $bdd->prepare("SELECT statut FROM inscription
+                WHERE id = :id AND id_activite = :activite FOR UPDATE");
+            $req->execute(['id' => $id_inscription, 'activite' => $activite['id']]);
+            if ($req->fetchColumn() !== 'en_attente') {
+                throw new DomainException('Cette inscription a déjà été traitée ou annulée.');
+            }
+            if ($activite['cloturee'] || !$activite['a_venir']) {
+                throw new DomainException('Cette activité est clôturée ou a déjà commencé.');
+            }
+            if ($nouveau_statut === 'confirmee') {
+                $req = $bdd->prepare("SELECT id FROM inscription
+                    WHERE id_activite = :id AND statut = 'confirmee' FOR UPDATE");
+                $req->execute(['id' => $activite['id']]);
+                if (count($req->fetchAll(PDO::FETCH_COLUMN)) >= (int)$activite['nb_place']) {
+                    throw new DomainException("Il n'y a plus de places disponibles.");
                 }
             }
-
-            // Mise à jour du statut
-            if ($autorisation) {
-
-                $req = $bdd->prepare("
-                    UPDATE inscription
-                    SET statut = :statut
-                    WHERE id = :id
-                ");
-
-                $req->execute([
-                    'statut' => $nouveau_statut,
-                    'id' => $id_inscription
-                ]);
-
-                $_SESSION['message_inscriptions'] =
-                    $nouveau_statut === 'accepte'
-                    ? "Inscription acceptée avec succès."
-                    : "Inscription refusée avec succès.";
+            $req = $bdd->prepare("UPDATE inscription SET statut = :statut
+                WHERE id = :id AND statut = 'en_attente'");
+            $req->execute(['statut' => $nouveau_statut, 'id' => $id_inscription]);
+            if ($req->rowCount() !== 1) {
+                throw new DomainException('Cette inscription a déjà été modifiée.');
             }
+            $bdd->commit();
+            $_SESSION['message_inscriptions'] = $nouveau_statut === 'confirmee'
+                ? 'Inscription confirmée avec succès.' : 'Inscription refusée avec succès.';
+        } catch (DomainException $e) {
+            if ($bdd->inTransaction()) $bdd->rollBack();
+            $_SESSION['message_inscriptions'] = $e->getMessage();
+        } catch (Throwable $e) {
+            if ($bdd->inTransaction()) $bdd->rollBack();
+            error_log('Malte Connect : erreur de validation inscription : ' . $e->getMessage());
+            $_SESSION['message_inscriptions'] = 'Impossible de modifier cette inscription. Réessayez.';
         }
     }
-
-    // Actualisation de la page
-    header("Location: " . $_SERVER['REQUEST_URI']);
+    $filtres = array_intersect_key($_GET, array_flip(['statut', 'activite', 'recherche']));
+    header('Location: index.php?' . http_build_query(['page' => 'gestion_inscriptions'] + $filtres), true, 303);
     exit;
 }
-
 
 // =========================================
 // FILTRES
@@ -155,8 +97,9 @@ $filtre = $_GET['statut'] ?? 'tous';
 $statuts_autorises = [
     'tous',
     'en_attente',
-    'accepte',
-    'refuse'
+    'confirmee',
+    'refusee',
+    'annulee'
 ];
 
 if (!in_array($filtre, $statuts_autorises, true)) {
@@ -168,13 +111,13 @@ $filtre_activite = $_GET['activite'] ?? 'tous';
 
 if (
     $filtre_activite !== 'tous' &&
-    (!ctype_digit((string)$filtre_activite) || (int)$filtre_activite <= 0)
+    (!is_string($filtre_activite) || !ctype_digit($filtre_activite) || (int)$filtre_activite <= 0)
 ) {
     $filtre_activite = 'tous';
 }
 
 // Recherche par nom ou prénom
-$recherche = trim($_GET['recherche'] ?? '');
+$recherche = trim(is_string($_GET['recherche'] ?? null) ? $_GET['recherche'] : '');
 $recherche = mb_substr($recherche, 0, 100);
 
 // Récupération des activités pour le menu déroulant
@@ -207,7 +150,9 @@ $sql = "
         a.date_activite,
         a.heure_debut,
         a.heure_fin,
-        a.nb_place
+        a.nb_place,
+        a.cloturee,
+        TIMESTAMP(a.date_activite, a.heure_debut) > NOW() AS a_venir
 
     FROM inscription i
 
@@ -252,71 +197,16 @@ $sql .= "
     ORDER BY
         CASE i.statut
             WHEN 'en_attente' THEN 1
-            WHEN 'accepte' THEN 2
-            WHEN 'refuse' THEN 3
-            ELSE 4
+            WHEN 'confirmee' THEN 2
+            WHEN 'refusee' THEN 3
+            WHEN 'annulee' THEN 4
+            ELSE 5
         END,
         i.date_inscription DESC
 ";
 
 $req = $bdd->prepare($sql);
 $req->execute($params);
-
-$inscriptions = $req->fetchAll(PDO::FETCH_ASSOC);
-
-
-// =========================================
-// RECUPERATION DES INSCRIPTIONS
-// =========================================
-
-$sql = "
-    SELECT
-        i.id AS id_inscription,
-        i.statut,
-        i.date_inscription,
-
-        u.nom,
-        u.prenom,
-        u.email,
-        u.tel,
-
-        a.titre AS titre_activite,
-        a.date_activite,
-        a.heure_debut,
-        a.heure_fin,
-        a.nb_place
-
-    FROM inscription i
-
-    JOIN utilisateur u
-        ON u.id = i.id_utilisateur
-
-    JOIN activite a
-        ON a.id = i.id_activite
-";
-
-if ($filtre !== 'tous') {
-    $sql .= " WHERE i.statut = :statut";
-}
-
-$sql .= "
-    ORDER BY
-        CASE i.statut
-            WHEN 'en_attente' THEN 1
-            WHEN 'accepte' THEN 2
-            WHEN 'refuse' THEN 3
-            ELSE 4
-        END,
-        i.date_inscription DESC
-";
-
-$req = $bdd->prepare($sql);
-
-if ($filtre !== 'tous') {
-    $req->execute(['statut' => $filtre]);
-} else {
-    $req->execute();
-}
 
 $inscriptions = $req->fetchAll(PDO::FETCH_ASSOC);
 
@@ -327,9 +217,10 @@ $inscriptions = $req->fetchAll(PDO::FETCH_ASSOC);
 $req = $bdd->query("
     SELECT
         COUNT(*) AS total,
-        SUM(statut = 'en_attente') AS attente,
-        SUM(statut = 'accepte') AS accepte,
-        SUM(statut = 'refuse') AS refuse
+        COALESCE(SUM(statut = 'en_attente'), 0) AS attente,
+        COALESCE(SUM(statut = 'confirmee'), 0) AS confirmee,
+        COALESCE(SUM(statut = 'refusee'), 0) AS refusee,
+        COALESCE(SUM(statut = 'annulee'), 0) AS annulee
     FROM inscription
 ");
 
@@ -374,13 +265,18 @@ $compteurs = $req->fetch(PDO::FETCH_ASSOC);
         </div>
 
         <div class="compteur accepte">
-            <span>Acceptées</span>
-            <strong><?= (int)$compteurs['accepte'] ?></strong>
+            <span>Confirmées</span>
+            <strong><?= (int)$compteurs['confirmee'] ?></strong>
         </div>
 
         <div class="compteur refuse">
             <span>Refusées</span>
-            <strong><?= (int)$compteurs['refuse'] ?></strong>
+            <strong><?= (int)$compteurs['refusee'] ?></strong>
+        </div>
+
+        <div class="compteur annulee">
+            <span>Annulées</span>
+            <strong><?= (int)$compteurs['annulee'] ?></strong>
         </div>
 
     </div>
@@ -410,12 +306,16 @@ $compteurs = $req->fetch(PDO::FETCH_ASSOC);
                 En attente
             </option>
 
-            <option value="accepte" <?= $filtre === 'accepte' ? 'selected' : '' ?>>
-                Acceptées
+            <option value="confirmee" <?= $filtre === 'confirmee' ? 'selected' : '' ?>>
+                Confirmées
             </option>
 
-            <option value="refuse" <?= $filtre === 'refuse' ? 'selected' : '' ?>>
+            <option value="refusee" <?= $filtre === 'refusee' ? 'selected' : '' ?>>
                 Refusées
+            </option>
+
+            <option value="annulee" <?= $filtre === 'annulee' ? 'selected' : '' ?>>
+                Annulées
             </option>
 
         </select>
@@ -535,25 +435,30 @@ $compteurs = $req->fetch(PDO::FETCH_ASSOC);
                                 <?= date('d/m/Y', strtotime($ins['date_inscription'])) ?>
                             </td>
 
-                            <td>
-                                <span class="statut statut-<?= htmlspecialchars($ins['statut']) ?>">
-                                    <?php
-                                    if ($ins['statut'] === 'en_attente') {
-                                        echo "En attente";
-                                    } elseif ($ins['statut'] === 'accepte') {
-                                        echo "Acceptée";
-                                    } elseif ($ins['statut'] === 'refuse') {
-                                        echo "Refusée";
-                                    } else {
-                                        echo htmlspecialchars($ins['statut']);
-                                    }
-                                    ?>
-                                </span>
-                            </td>
+                        <td>
+                            <span class="statut statut-<?= htmlspecialchars($ins['statut']) ?>">
+
+                                <?php
+
+                                $libelles_statuts = [
+                                    'en_attente' => 'En attente',
+                                    'confirmee' => 'Confirmée',
+                                    'refusee' => 'Refusée',
+                                    'annulee' => 'Annulée'
+                                ];
+
+                                echo htmlspecialchars(
+                                    $libelles_statuts[$ins['statut']] ?? $ins['statut']
+                                );
+
+                                ?>
+
+                            </span>
+                        </td>
 
                             <td>
 
-                                <?php if ($ins['statut'] === 'en_attente') { ?>
+                                <?php if ($ins['statut'] === 'en_attente' && $ins['a_venir'] && !$ins['cloturee']) { ?>
 
                                     <form method="POST" class="actions-inscription">
 
@@ -569,7 +474,7 @@ $compteurs = $req->fetch(PDO::FETCH_ASSOC);
                                                 name="modifier_statut"
                                                 value="1"
                                                 class="btn-accepter"
-                                                onclick="this.form.statut.value='accepte'">
+                                                onclick="this.form.statut.value='confirmee'">
                                             Accepter
                                         </button>
 
@@ -577,7 +482,7 @@ $compteurs = $req->fetch(PDO::FETCH_ASSOC);
                                                 name="modifier_statut"
                                                 value="1"
                                                 class="btn-refuser"
-                                                onclick="this.form.statut.value='refuse'">
+                                                onclick="this.form.statut.value='refusee'">
                                             Refuser
                                         </button>
 
@@ -588,7 +493,7 @@ $compteurs = $req->fetch(PDO::FETCH_ASSOC);
                                 <?php } else { ?>
 
                                     <span class="action-terminee">
-                                        Demande traitée
+                                        <?= $ins['statut'] === 'en_attente' ? 'Activité indisponible' : 'Demande traitée' ?>
                                     </span>
 
                                 <?php } ?>

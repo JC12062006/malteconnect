@@ -86,6 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
                 AND i.id_utilisateur = :utilisateur
 
                 AND i.statut IN ('en_attente', 'confirmee')
+                AND a.cloturee = 0
 
                 AND TIMESTAMP(
                     a.date_activite,
@@ -147,7 +148,7 @@ $req = $bdd->prepare("
            TIMESTAMP(
                a.date_activite,
                a.heure_debut
-           ) > NOW() AS a_venir
+           ) > NOW() AND a.cloturee = 0 AS a_venir
 
     FROM inscription i
 

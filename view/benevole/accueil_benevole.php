@@ -34,6 +34,7 @@ $prenom = $_SESSION['user']['prenom'];
                 a.date_activite,
                 a.heure_debut
             ) > NOW()
+            AND a.cloturee = 0
 
             ORDER BY a.date_activite, a.heure_debut
 
@@ -62,6 +63,7 @@ $prenom = $_SESSION['user']['prenom'];
                 a.date_activite,
                 a.heure_debut
             ) > NOW()
+            AND a.cloturee = 0
 
             AND i.statut IN ('en_attente', 'confirmee')
 

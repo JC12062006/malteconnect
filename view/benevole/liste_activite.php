@@ -82,6 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
                 SELECT nb_place
                 FROM activite
                 WHERE id = :id
+                AND cloturee = 0
                 AND TIMESTAMP(date_activite, heure_debut) > NOW()
                 FOR UPDATE
             ");
@@ -241,6 +242,7 @@ $req = $bdd->prepare("
         AND i.id_utilisateur = :id
 
     WHERE TIMESTAMP(a.date_activite, a.heure_debut) > NOW()
+    AND a.cloturee = 0
 
     ORDER BY a.date_activite, a.heure_debut
 ");
