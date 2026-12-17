@@ -5,7 +5,8 @@ if (!defined('ROOT')) {
     exit("Accès interdit.");
 }
 
-$estAdmin = ($_SESSION['user']['id_role'] ?? 0) === 2;
+$estAdmin = (int) ($_SESSION['user']['id_role'] ?? 0) === 2;
+if ($estAdmin) require_once ROOT . 'includes/participation_responsable.php';
 $message = '';
 
 if (empty($_SESSION['csrf'])) {
@@ -47,16 +48,16 @@ $types = $bdd->query("SELECT id, libelle FROM type_activite ORDER BY libelle")
 $type = (int) ($_GET['type'] ?? 0);
 
 $sql = "
-    SELECT a.id, a.titre, a.descriptions, a.date_activite,
+    SELECT a.id, (SELECT i.statut FROM inscription i WHERE i.id_activite=a.id AND i.id_utilisateur=?) AS mon_statut, GREATEST(0,a.nb_place-(SELECT COUNT(*) FROM inscription i WHERE i.id_activite=a.id AND i.statut='confirmee')) AS places_restantes, a.titre, a.descriptions, a.date_activite,
            a.heure_debut, a.heure_fin, t.libelle AS categorie,
            l.ville, l.adresse, l.code_postal
     FROM activite a
     INNER JOIN type_activite t ON t.id = a.id_type_activite
     INNER JOIN lieu l ON l.id = a.id_lieu
-    WHERE TIMESTAMP(a.date_activite, a.heure_debut) > NOW()
+    WHERE TIMESTAMP(a.date_activite, a.heure_debut) > NOW() AND a.cloturee = 0
 ";
 
-$params = [];
+$params = [$estAdmin ? $idResponsable : 0];
 
 if ($type > 0) {
     $sql .= " AND a.id_type_activite = ?";
@@ -79,6 +80,7 @@ $h = function ($texte) {
 <main class="contenu">
 
     <section class="planning-page">
+<?php if (!empty($messageParticipation)) { ?><p role="status"><?= $h($messageParticipation) ?></p><?php } ?>
         <?php if ($message) { ?>
             <div class="alert alert-info"><?= $h($message) ?></div>
         <?php } ?>
@@ -208,6 +210,20 @@ $h = function ($texte) {
                     </dl>
 
                     <?php if ($estAdmin) { ?>
+<div class="participation-responsable">
+    <small><?= (int) $a['places_restantes'] ?> place(s) restante(s)</small>
+    <form method="post">
+        <input type="hidden" name="csrf_participation" value="<?= htmlspecialchars($_SESSION['csrf_participation'], ENT_QUOTES, 'UTF-8') ?>">
+        <input type="hidden" name="activite_id" value="<?= (int) $a['id'] ?>">
+        <?php if ($a['mon_statut'] === 'confirmee') { ?>
+            <span class="participation-confirmee">Participation confirmée</span>
+            <button class="participation-annuler" name="participation" value="annuler">Annuler ma participation</button>
+        <?php } else { ?>
+            <button name="participation" value="inscrire" <?= (int) $a['places_restantes'] === 0 ? 'disabled' : '' ?>><?= (int) $a['places_restantes'] === 0 ? 'Complet' : "S’inscrire" ?></button>
+            <?php if ($a['mon_statut'] === 'en_attente') { ?><button class="participation-annuler" name="participation" value="annuler">Annuler ma demande</button><?php } ?>
+        <?php } ?>
+    </form>
+</div>
                         <form method="post" action=""
                               onsubmit="return confirm('Supprimer cette activité ?');">
 

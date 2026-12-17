@@ -5,6 +5,8 @@ if (!defined('ROOT') || ($_SESSION['user']['id_role'] ?? 0) != 2) {
     exit('Accès interdit.');
 }
 
+require_once ROOT . 'includes/participation_responsable.php';
+
 $prenom = $_SESSION['user']['prenom'];
 
 /* ==========================
@@ -38,6 +40,7 @@ $compteurs = $req_compteurs->fetch(PDO::FETCH_ASSOC);
 
 $req = $bdd->prepare("
     SELECT
+        a.id, (SELECT i.statut FROM inscription i WHERE i.id_activite=a.id AND i.id_utilisateur=?) AS mon_statut, GREATEST(0,a.nb_place-(SELECT COUNT(*) FROM inscription i WHERE i.id_activite=a.id AND i.statut='confirmee')) AS places_restantes,
         a.titre,
         a.date_activite,
         a.heure_debut,
@@ -56,7 +59,7 @@ $req = $bdd->prepare("
     LIMIT 3
 ");
 
-$req->execute();
+$req->execute([$idResponsable]);
 $prochaines_activites = $req->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
@@ -85,6 +88,7 @@ $prochaines_activites = $req->fetchAll(PDO::FETCH_ASSOC);
 ========================== -->
 
 <section class="benevole-apercu">
+<?php if ($messageParticipation) { ?><p role="status"><?= htmlspecialchars($messageParticipation) ?></p><?php } ?>
 
     <!-- Compteurs -->
 
@@ -119,7 +123,7 @@ $prochaines_activites = $req->fetchAll(PDO::FETCH_ASSOC);
     </div>
 
     <!-- Titre du planning -->
-    <div class="benevole-section-titre">
+    <div class="benevole-section-titre"><h2>Activités à venir</h2>
 
         <a class="benevole-lien"
    href="index.php?page=planning">
@@ -165,6 +169,20 @@ $prochaines_activites = $req->fetchAll(PDO::FETCH_ASSOC);
 
                 </div>
 
+<div class="participation-responsable">
+    <small><?= (int) $a['places_restantes'] ?> place(s) restante(s)</small>
+    <form method="post">
+        <input type="hidden" name="csrf_participation" value="<?= htmlspecialchars($_SESSION['csrf_participation'], ENT_QUOTES, 'UTF-8') ?>">
+        <input type="hidden" name="activite_id" value="<?= (int) $a['id'] ?>">
+        <?php if ($a['mon_statut'] === 'confirmee') { ?>
+            <span class="participation-confirmee">Participation confirmée</span>
+            <button class="participation-annuler" name="participation" value="annuler">Annuler ma participation</button>
+        <?php } else { ?>
+            <button name="participation" value="inscrire" <?= (int) $a['places_restantes'] === 0 ? 'disabled' : '' ?>><?= (int) $a['places_restantes'] === 0 ? 'Complet' : "S’inscrire" ?></button>
+            <?php if ($a['mon_statut'] === 'en_attente') { ?><button class="participation-annuler" name="participation" value="annuler">Annuler ma demande</button><?php } ?>
+        <?php } ?>
+    </form>
+</div>
             </article>
 
         <?php } ?>
