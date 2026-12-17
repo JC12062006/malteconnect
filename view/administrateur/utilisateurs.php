@@ -121,13 +121,6 @@
 
                     $req->execute(['id' => $id]);
 
-                    // Supprimer les disponibilités associées.
-                    $req = $bdd->prepare("
-                        DELETE FROM disponibilite
-                        WHERE id_utilisateur = :id
-                    ");
-
-                    $req->execute(['id' => $id]);
 
                     // Supprimer le compte.
                     $req = $bdd->prepare("
@@ -163,10 +156,8 @@
                         $bdd->rollBack();
                     }
 
-                    echo '<pre>';
-                    echo htmlspecialchars($e->getMessage());
-                    echo '</pre>';
-                    exit;
+                    error_log($e->getMessage());
+                    $_SESSION['message_admin'] = 'La suppression du compte a échoué.';
                 }
             }
 
@@ -503,7 +494,7 @@ function statutActiviteCompte($derniereConnexion)
                 ne peuvent pas être modifiés depuis cette interface.
                 La suppression d'un compte bénévole ou responsable est
                 définitive et entraîne également la suppression de ses
-                inscriptions et de ses disponibilités.
+                inscriptions.
             </p>
 
             <!-- FENETRE DE CONFIRMATION DE SUPPRESSION -->
@@ -562,7 +553,7 @@ function statutActiviteCompte($derniereConnexion)
 
                     <p>
                         Le compte, ses informations personnelles,
-                        ses inscriptions et ses disponibilités
+                        et ses inscriptions
                         seront définitivement supprimés.
                     </p>
 
